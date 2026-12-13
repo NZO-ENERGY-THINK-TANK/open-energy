@@ -10,7 +10,7 @@ const tabs = [
 type DataTab = (typeof tabs)[number]['value']
 
 export default function AdditionalDataSection() {
-  const [activeTab, setActiveTab] = useState<DataTab>()
+  const [activeTab, setActiveTab] = useState<DataTab>('market')
   const id = useId()
 
   return (
@@ -20,6 +20,8 @@ export default function AdditionalDataSection() {
     >
       <div className="my-[30px] flex flex-col gap-2">
         <h2
+          // Note: we hide SMP for now
+          hidden
           id={`${id}-heading`}
           className="text-base font-extrabold text-[#276E4E] md:text-lg"
         >
@@ -29,12 +31,15 @@ export default function AdditionalDataSection() {
         <div
           role="group"
           aria-label="בחירת נתונים נוספים"
-          className="flex flex-col items-center gap-3 md:flex-row md:gap-6"
+          // Note: we hide SMP for now
+          className="hidden flex-col items-center gap-3 md:flex-row md:gap-6"
         >
           {tabs.map((tab) => (
             <button
               key={tab.value}
               type="button"
+              // Note: we hide SMP for now
+              hidden={tab.value === 'smp'}
               id={`${id}-${tab.value}-button`}
               aria-expanded={activeTab === tab.value}
               aria-controls={`${id}-${tab.value}-panel`}
@@ -52,7 +57,7 @@ export default function AdditionalDataSection() {
           ))}
         </div>
 
-        <div className="mt-10 md:mt-[60px]">
+        <div>
           <div
             id={`${id}-market-panel`}
             role="region"
