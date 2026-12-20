@@ -2,15 +2,21 @@ import {
   endOfMonth,
   endOfYear,
   format,
-  isValid,
-  parseISO,
   startOfMonth,
   startOfYear,
   subDays,
   subMonths,
   subYears,
 } from 'date-fns'
-import type { DateRange } from './types'
+import { z } from 'zod'
+
+export const dateRangeSchema = z
+  .object({ start: z.iso.date(), end: z.iso.date() })
+  .refine((range) => range.start <= range.end, {
+    message: 'תאריך ההתחלה חייב להיות לפני תאריך הסיום.',
+  })
+
+export type DateRange = z.infer<typeof dateRangeSchema>
 
 export const datePresets = [
   { id: 'today', label: 'היום' },
@@ -49,21 +55,4 @@ export function presetRange(
       break
   }
   return { start: format(start, 'yyyy-MM-dd'), end: format(end, 'yyyy-MM-dd') }
-}
-
-export function isValidRange(range: DateRange): boolean {
-  return (
-    [range.start, range.end].every((value) => {
-      const date = parseISO(value)
-      return (
-        /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-        isValid(date) &&
-        format(date, 'yyyy-MM-dd') === value
-      )
-    }) && range.start <= range.end
-  )
-}
-
-export function formatRange(range: DateRange): string {
-  return `${format(parseISO(range.start), 'dd/MM/yyyy')} – ${format(parseISO(range.end), 'dd/MM/yyyy')}`
 }

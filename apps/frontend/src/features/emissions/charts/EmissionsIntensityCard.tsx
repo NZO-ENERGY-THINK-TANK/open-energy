@@ -10,8 +10,8 @@ import {
 } from 'recharts'
 import DataChartCard from '@/components/data/DataChartCard'
 import QueryContent from '@/components/data/QueryContent'
-import { presetRange } from '../../smp/dates'
-import EmissionsDateRangeFilter from '../EmissionsDateRangeFilter'
+import { presetRange } from '../../../lib/dateRange'
+import DateRangeFilter from '../../../components/data/DateRangeFilter'
 import { exportEmissions, useEmissionsIntensity } from '../api'
 import { formatNumber, formatPeriod, getIntensityPoints } from '../chartData'
 
@@ -78,7 +78,7 @@ export default function EmissionsIntensityCard() {
         </>
       }
     >
-      <EmissionsDateRangeFilter value={range} onChange={setRange} />
+      <DateRangeFilter value={range} onChange={setRange} />
       <QueryContent
         isPending={query.isPending}
         isError={query.isError}
