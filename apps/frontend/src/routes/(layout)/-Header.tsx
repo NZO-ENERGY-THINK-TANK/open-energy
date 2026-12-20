@@ -13,7 +13,8 @@ const navItems = [
 
 const topics = [
   { to: '/predictions', hash: '', label: 'תחזיות והשוואות' },
-  // TODO: Restore climate and CO2 emissions links when the Noga content is ready.
+  { to: '/climate', hash: '', label: 'אקלים' },
+  { to: '/emissions', hash: '', label: 'פליטות CO2' },
   { to: '/renewable-energy', hash: '', label: 'אנרגיות מתחדשות' },
   { to: '/', hash: 'electricity-sector', label: 'משק החשמל' },
 ] as const
@@ -141,7 +142,7 @@ export default function Header() {
               aria-label="נושאי נתוני אנרגיה"
               aria-hidden={!showTopics}
               inert={!showTopics}
-              className={`hidden flex-row-reverse items-center justify-start gap-4 overflow-hidden transition-all duration-500 ease-in-out motion-reduce:transition-none md:flex ${
+              className={`hidden flex-row-reverse items-center justify-start gap-2 overflow-hidden transition-all duration-500 ease-in-out motion-reduce:transition-none md:flex lg:gap-4 ${
                 showTopics
                   ? 'mt-2 max-h-20 translate-y-0 opacity-100'
                   : 'pointer-events-none mt-0 max-h-0 -translate-y-2 opacity-0'
@@ -153,7 +154,7 @@ export default function Header() {
                   to={topic.to}
                   hash={topic.hash}
                   aria-current={isTopicActive(topic) ? 'location' : undefined}
-                  className={`relative mt-3 rounded-full border px-5 py-[6px] text-base font-bold text-white transition-colors hover:text-gray-200 ${
+                  className={`relative mt-3 rounded-full border px-2 py-[6px] text-sm font-bold whitespace-nowrap text-white transition-colors hover:text-gray-200 lg:px-5 lg:text-base ${
                     isTopicActive(topic)
                       ? 'border-[#1E8025] bg-[#1E8025]'
                       : 'border-transparent bg-[linear-gradient(#2A2E33,#2A2E33),linear-gradient(180deg,#357A5B80,#C3D44A80)] [background-clip:padding-box,border-box] [background-origin:border-box]'

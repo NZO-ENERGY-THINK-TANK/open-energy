@@ -3,8 +3,8 @@ import heILocale from 'antd/locale/he_IL'
 import dayjs from 'dayjs'
 import 'dayjs/locale/he'
 import { ChevronDown } from 'lucide-react'
-import { datePresets, presetRange } from './dates'
-import type { DateRange } from './types'
+import { datePresets, presetRange } from '../../lib/dateRange'
+import type { DateRange } from '@/lib/dateRange'
 import './dateRangeFilter.css'
 
 export default function DateRangeFilter({

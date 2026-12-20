@@ -4,9 +4,12 @@ import heILocale from 'antd/locale/he_IL'
 import dayjs from 'dayjs'
 import 'dayjs/locale/he'
 import { ChevronDown } from 'lucide-react'
-import { datePresets, presetRange } from '../smp/dates'
-import { emissionsRangeSchema } from './types'
-import type { EmissionsRange } from './types'
+import {
+  datePresets,
+  presetRange,
+  dateRangeSchema,
+  type DateRange,
+} from '@/lib/dateRange'
 
 const PRESETS = datePresets.map((preset) => ({
   label: preset.label,
@@ -16,12 +19,12 @@ const PRESETS = datePresets.map((preset) => ({
   },
 }))
 
-export default function EmissionsDateRangeFilter({
+export default function DateRangeFilter({
   value,
   onChange,
 }: {
-  value: EmissionsRange
-  onChange: (range: EmissionsRange) => void
+  value: DateRange
+  onChange: (range: DateRange) => void
 }) {
   const id = useId()
   const startId = `${id}-start-date`
@@ -59,7 +62,7 @@ export default function EmissionsDateRangeFilter({
               dates[0].isAfter(dates[1], 'day')
             )
               return
-            const range = emissionsRangeSchema.safeParse({
+            const range = dateRangeSchema.safeParse({
               start: dates[0].format('YYYY-MM-DD'),
               end: dates[1].format('YYYY-MM-DD'),
             })

@@ -1,8 +1,3 @@
-export type DateRange = {
-  start: string
-  end: string
-}
-
 type View = 'day' | 'month' | 'year'
 
 type NullablePrices = {

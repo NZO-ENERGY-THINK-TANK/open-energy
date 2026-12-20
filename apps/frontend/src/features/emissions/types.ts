@@ -1,13 +1,5 @@
 import { z } from 'zod'
 
-export const emissionsRangeSchema = z
-  .object({ start: z.iso.date(), end: z.iso.date() })
-  .refine((range) => range.start <= range.end, {
-    message: 'תאריך ההתחלה חייב להיות לפני תאריך הסיום.',
-  })
-
-export type EmissionsRange = z.infer<typeof emissionsRangeSchema>
-
 const numberSchema = z.number().finite()
 const optionalNumber = numberSchema.nullish()
 const fuelsSchema = z.object({
