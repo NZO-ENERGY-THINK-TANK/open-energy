@@ -4,7 +4,7 @@ import QueryContent from '@/components/data/QueryContent'
 import { exportSMP, useSMP } from './api'
 import SMPPriceChart from './charts/SMPPriceChart'
 import DateRangeFilter from './DateRangeFilter'
-import { presetRange } from './dates'
+import { presetRange } from '../../lib/dateRange'
 import SMPSourceNotes from './SMPSourceNotes'
 
 export default function SMPPriceCard() {

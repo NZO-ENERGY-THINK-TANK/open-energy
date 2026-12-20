@@ -13,7 +13,7 @@ export type ApiEndpoint = {
 export const endpoints: ApiEndpoint[] = [
   {
     id: 'energy-overview',
-    title: 'מקורות ייצור חשמל',
+    title: 'תמהיל ייצור חשמל',
     description:
       'Hierarchical breakdown of energy sources with percentages. Both dates must be supplied; otherwise the range defaults to the last 7 days.',
     method: 'GET',
@@ -49,7 +49,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'energy-overview-export',
-    title: 'ייצוא מקורות ייצור חשמל',
+    title: 'ייצוא תמהיל ייצור חשמל',
     description:
       'Export energy overview to Excel (XLSX). Both dates must be supplied; otherwise the range defaults to the last 7 days.',
     method: 'GET',
@@ -62,7 +62,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'energy-production-mix',
-    title: 'תמהיל ייצור חשמל',
+    title: 'מקורות ייצור חשמל',
     description:
       'Aggregated electricity production mix and time series. Supply both dates or neither. Without both dates, day uses 1 day, month uses 7 days, and year uses 3650 days; month/year windows and initial view inference are backend-configurable. With no granularity, the view is inferred from the range (initial fallback: 7 days).',
     method: 'GET',
@@ -86,7 +86,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'energy-production-mix-export',
-    title: 'ייצוא תמהיל ייצור חשמל',
+    title: 'ייצוא מקורות ייצור חשמל',
     description:
       'Export production mix to Excel (XLSX). Same date/view inference as production-mix: both dates are required to override the default window; day=1 day, month=7 days, year=3650 days (month/year backend-configurable).',
     method: 'GET',

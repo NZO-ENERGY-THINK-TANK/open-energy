@@ -3,9 +3,8 @@ import {
   emissionsHistoryResponseSchema,
   emissionsIntensityResponseSchema,
   emissionsMixResponseSchema,
-  emissionsRangeSchema,
 } from './types'
-import type { EmissionsRange } from './types'
+import { dateRangeSchema, type DateRange } from '@/lib/dateRange'
 import { apiFetch } from '@/lib/api'
 
 const BASE = '/api/v1/co2'
@@ -24,8 +23,8 @@ const caching = {
   placeholderData: () => undefined,
 }
 
-function filterParams(range: EmissionsRange) {
-  const { start, end } = emissionsRangeSchema.parse(range)
+function filterParams(range: DateRange) {
+  const { start, end } = dateRangeSchema.parse(range)
   return new URLSearchParams({ start_date: start, end_date: end, view: VIEW })
 }
 
@@ -35,11 +34,11 @@ function requireSuccess(response: Response) {
   return response
 }
 
-export function useEmissionsMix(range: EmissionsRange) {
+export function useEmissionsMix(range: DateRange) {
   return useQuery({
     ...caching,
     queryKey: ['emissions', 'mix', range, VIEW],
-    enabled: emissionsRangeSchema.safeParse(range).success,
+    enabled: dateRangeSchema.safeParse(range).success,
     queryFn: async ({ signal }) => {
       const response = requireSuccess(
         await apiFetch(`${BASE}/${endpoints.mix}?${filterParams(range)}`, {
@@ -52,11 +51,11 @@ export function useEmissionsMix(range: EmissionsRange) {
   })
 }
 
-export function useEmissionsHistory(range: EmissionsRange) {
+export function useEmissionsHistory(range: DateRange) {
   return useQuery({
     ...caching,
     queryKey: ['emissions', 'history', range, VIEW],
-    enabled: emissionsRangeSchema.safeParse(range).success,
+    enabled: dateRangeSchema.safeParse(range).success,
     queryFn: async ({ signal }) => {
       const response = requireSuccess(
         await apiFetch(`${BASE}/${endpoints.history}?${filterParams(range)}`, {
@@ -69,11 +68,11 @@ export function useEmissionsHistory(range: EmissionsRange) {
   })
 }
 
-export function useEmissionsIntensity(range: EmissionsRange) {
+export function useEmissionsIntensity(range: DateRange) {
   return useQuery({
     ...caching,
     queryKey: ['emissions', 'intensity', range, VIEW],
-    enabled: emissionsRangeSchema.safeParse(range).success,
+    enabled: dateRangeSchema.safeParse(range).success,
     queryFn: async ({ signal }) => {
       const response = requireSuccess(
         await apiFetch(
@@ -121,7 +120,7 @@ function exportFilename(
 
 export async function exportEmissions(
   kind: 'mix' | 'history' | 'intensity',
-  range: EmissionsRange,
+  range: DateRange,
 ) {
   const params = filterParams(range)
   const csv = kind === 'intensity'

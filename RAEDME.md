@@ -1,5 +1,22 @@
 # Networking setup
 
+## Request flow
+
+```mermaid
+flowchart TD
+    Client --> FrontendCloudflare[Cloudflare]
+    FrontendCloudflare --> FrontendProxy[Proxy]
+    FrontendProxy --> FrontendRule[Rule]
+    FrontendRule --> Amplify
+    Amplify --> BackendCloudflare[Cloudflare]
+    BackendCloudflare --> BackendProxy[Proxy]
+    BackendProxy --> BackendRule[Rule]
+    BackendRule --> AWS
+    AWS --> Certificate[SSL Cert]
+    Certificate --> LB[Load Balancer]
+    LB --> ECS
+```
+
 ## Domains and Cloudflare
 
 Cloudflare manages DNS for `nzo.org.il`.

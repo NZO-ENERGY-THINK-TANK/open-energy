@@ -1,6 +1,7 @@
 import homeRenewableBackground from '@/assets/backgrounds/home-renewable.png'
 import InterestSection from '@/components/InterestSection'
 import AdditionalDataSection from '@/routes/(home)/(sections)/-AdditionalDataSection'
+import ElectricitySectorSection from '@/routes/(home)/(sections)/-ElectricitySectorSection'
 import HeroSection from '@/routes/(home)/(sections)/-HeroSection'
 import UsageSurveyPopup from '@/features/usage-survey/UsageSurveyPopup'
 
@@ -17,6 +18,7 @@ export default function HomePage() {
       <UsageSurveyPopup />
       <div className="relative container mx-auto w-full space-y-[52px] overflow-hidden px-5 py-[52px]">
         <HeroSection />
+        <ElectricitySectorSection />
         <AdditionalDataSection />
       </div>
       <InterestSection />

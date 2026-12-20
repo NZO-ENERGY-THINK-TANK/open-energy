@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import DataChartCard from '@/components/data/DataChartCard'
 import QueryContent from '@/components/data/QueryContent'
-import { presetRange } from '../../smp/dates'
-import EmissionsDateRangeFilter from '../EmissionsDateRangeFilter'
+import { presetRange } from '../../../lib/dateRange'
+import DateRangeFilter from '../../../components/data/DateRangeFilter'
 import { exportEmissions, useEmissionsMix } from '../api'
 import { formatNumber, getMixSlices } from '../chartData'
 
@@ -63,7 +63,7 @@ export default function EmissionsMixCard() {
         </>
       }
     >
-      <EmissionsDateRangeFilter value={range} onChange={setRange} />
+      <DateRangeFilter value={range} onChange={setRange} />
       <QueryContent
         isPending={query.isPending}
         isError={query.isError}

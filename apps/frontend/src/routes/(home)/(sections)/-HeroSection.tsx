@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import electricitySectorIcon from '@/assets/icons/home-electricity-sector.svg'
 import renewableEnergyIcon from '@/assets/icons/home-renewable-energy.svg'
+import emissionsIcon from '@/assets/icons/home-emissions.svg'
 import climateIcon from '@/assets/icons/home-climate.svg'
 import predictionsIcon from '@/assets/icons/home-predictions.svg'
 import homeStart from '@/assets/heroes/home-start.jpg'
@@ -41,7 +42,6 @@ export default function HeroSection() {
               aria-label="נושאי נתוני אנרגיה"
               className="flex flex-wrap gap-2 md:gap-3"
             >
-              {/* TODO: Add the electricity-sector target when migrating the main content. */}
               <Button asChild variant="outline" className={topicLinkClassName}>
                 <a href="#electricity-sector">
                   <img
@@ -68,7 +68,18 @@ export default function HeroSection() {
                 </Link>
               </Button>
 
-              {/* TODO: Restore the CO2 emissions topic once enabled in the legacy design. */}
+              <Button asChild variant="outline" className={topicLinkClassName}>
+                <Link to="/emissions">
+                  <img
+                    src={emissionsIcon}
+                    width={32}
+                    height={32}
+                    alt=""
+                    className="shrink-0"
+                  />
+                  <span className="font-medium">פליטות CO2</span>
+                </Link>
+              </Button>
 
               <Button asChild variant="outline" className={topicLinkClassName}>
                 <Link to="/climate">

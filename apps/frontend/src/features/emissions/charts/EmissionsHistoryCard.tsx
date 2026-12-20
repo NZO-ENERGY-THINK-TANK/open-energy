@@ -11,8 +11,8 @@ import {
 import DataChartCard from '@/components/data/DataChartCard'
 import QueryContent from '@/components/data/QueryContent'
 import { Button } from '@/components/ui/button'
-import { presetRange } from '../../smp/dates'
-import EmissionsDateRangeFilter from '../EmissionsDateRangeFilter'
+import { presetRange } from '../../../lib/dateRange'
+import DateRangeFilter from '../../../components/data/DateRangeFilter'
 import { exportEmissions, useEmissionsHistory } from '../api'
 import {
   FUELS,
@@ -80,7 +80,7 @@ export default function EmissionsHistoryCard() {
         </>
       }
     >
-      <EmissionsDateRangeFilter value={range} onChange={setRange} />
+      <DateRangeFilter value={range} onChange={setRange} />
       <QueryContent
         isPending={query.isPending}
         isError={query.isError}

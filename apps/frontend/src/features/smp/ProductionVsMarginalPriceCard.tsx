@@ -7,7 +7,7 @@ import {
 } from './api'
 import ProductionVsMarginalPriceChart from './charts/ProductionVsMarginalPriceChart'
 import DateRangeFilter from './DateRangeFilter'
-import { presetRange } from './dates'
+import { presetRange } from '../../lib/dateRange'
 import SMPSourceNotes from './SMPSourceNotes'
 
 export default function ProductionVsMarginalPriceCard() {
