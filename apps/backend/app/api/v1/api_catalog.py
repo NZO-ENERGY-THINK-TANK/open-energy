@@ -8,6 +8,7 @@ router = APIRouter(prefix="/apis", tags=["API Catalog"])
 # Only surface public APIs (exclude admin/utility endpoints).
 _ALLOWED_ENDPOINTS = {
     "/api/v1/energy/overview",
+    "/api/v1/municipalities/{id}",
     "/api/v1/energy/production-mix",
     "/api/v1/energy/smp",
     "/api/v1/energy/smp-production-vs-marginal-price",

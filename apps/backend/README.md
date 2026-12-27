@@ -6,6 +6,16 @@ A comprehensive backend web service that collects, processes, and exposes Israel
 
 The service is designed for dashboards, analytics platforms, energy market analysis tools, and other applications requiring reliable access to Israel's energy data.
 
+## Municipalities
+
+`GET /api/v1/municipalities/5000` (Tel Aviv–Yafo) or `/api/v1/municipalities/5509` (Jezreel Valley). Use the existing `X-Api-Key` header. Invalid or nonpositive IDs return 422, unknown IDs 404, and unavailable municipal data 503.
+
+- `categories` and ranked `similar` profiles use primary roofs and canopies only. Potential = installed + remaining MW. Share = category potential / local potential. Utilization = installed / potential, using summed MW for national rates. All rates are percentages; zero denominators return `null`.
+- `history` counts annual additions across all technologies by council and operation year, not cumulative MW. National means include every authority represented anywhere in the export (255 currently), counting absent rows as zero in observed years. Authorities absent throughout have `history: []`. No extrapolation: the current export ends October 30, 2026. Early years may be sparse.
+- `similar` uses the precomputed 2021 CBS rankings in file order, or `[]` when unavailable. No spreadsheet or distance calculation is needed at runtime.
+
+Replace `municipal_solar_potential.csv`, `municipal_connections.csv` and `municipal_similarity.csv` together in `static_files/` and restart the backend (rebuild if using Docker). The first municipality request loads the snapshot once per worker. Only aggregates are returned.
+
 ## 📋 Table of Contents
 
 - [What This Project Does](#what-this-project-does)
