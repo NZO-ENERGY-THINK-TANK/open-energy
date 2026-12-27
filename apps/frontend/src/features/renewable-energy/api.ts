@@ -5,6 +5,7 @@ import type {
   CumulativeCapacityResponse,
   DateRange,
   FacilitySizeResponse,
+  Municipality,
   ProductionMixResponse,
   RenewableFilters,
   RenewableShareResponse,
@@ -89,6 +90,29 @@ function useRenewableQuery<R extends Resource>(
     placeholderData: () => undefined,
   })
 }
+export function useMunicipality(id: number) {
+  return useQuery<Municipality>({
+    queryKey: ['renewable-energy', 'municipalities', id],
+    queryFn: async ({ signal }) => {
+      const response = await requireSuccess(
+        await apiFetch(`/api/v1/municipalities/${id}`, { signal }),
+      )
+      const data: Municipality = await response.json()
+      if (
+        data?.id !== id ||
+        !Array.isArray(data.categories) ||
+        !Array.isArray(data.similar) ||
+        !Array.isArray(data.history)
+      ) {
+        throw new Error('Unexpected municipality response.')
+      }
+      return data
+    },
+    staleTime: 5 * 60 * 1000,
+    placeholderData: () => undefined,
+  })
+}
+
 export function useProductionMix(range: DateRange) {
   return useRenewableQuery('production-mix', range)
 }

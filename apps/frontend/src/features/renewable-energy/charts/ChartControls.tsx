@@ -13,15 +13,21 @@ export function ChartCard({
   title,
   apiHash,
   onExport,
+  exportFormat = 'Excel',
   notes,
   filters,
+  compactMobile = false,
+  actionsOnly = false,
   children,
 }: {
   title: string
   apiHash: string
   onExport: () => Promise<void>
+  exportFormat?: 'Excel' | 'CSV'
   notes: ReactNode
   filters?: ReactNode
+  compactMobile?: boolean
+  actionsOnly?: boolean
   children: ReactNode
 }) {
   const id = useId()
@@ -44,41 +50,56 @@ export function ChartCard({
   return (
     <section
       aria-labelledby={id}
-      className="min-w-0 rounded-[20px] border border-[#E9C863] bg-white p-6 md:rounded-[40px]"
+      className={`min-w-0 rounded-[20px] border border-[#E9C863] bg-white p-6 md:rounded-[40px] ${actionsOnly ? 'max-md:p-4' : compactMobile ? 'max-md:px-4 max-md:py-7' : ''}`}
     >
-      <header className="flex flex-col items-start justify-between gap-3 md:flex-row">
-        <div className="mb-3 flex min-w-0 flex-col gap-2">
-          <div className="mb-4 flex items-center gap-2">
-            <h3 id={id} className="text-lg font-bold text-gray-700">
-              {title}
-            </h3>
-            <Popover>
-              <PopoverTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={`מקור והערות: ${title}`}
-                  className="shrink-0 rounded-full text-[#A1A1A1] focus-visible:outline-2 focus-visible:outline-offset-2"
-                >
-                  <Info size={21} />
-                </button>
-              </PopoverTrigger>
-              <PopoverContent
-                dir="rtl"
-                className="z-50 max-h-[70vh] max-w-[calc(100vw-40px)] space-y-2 overflow-y-auto text-sm"
-                align="start"
+      <header
+        className={`flex items-start justify-between gap-3 md:flex-row ${compactMobile ? 'max-md:gap-1.5' : 'flex-col'}`}
+      >
+        {actionsOnly ? (
+          <h3 id={id} className="sr-only">
+            {title}
+          </h3>
+        ) : (
+          <div className="mb-3 flex min-w-0 flex-col gap-2">
+            <div
+              className={`flex items-center gap-2 ${compactMobile ? 'max-md:gap-1 md:mb-4' : 'mb-4'}`}
+            >
+              <h3
+                id={id}
+                className={`text-lg font-bold text-gray-700 ${compactMobile ? 'max-md:text-sm' : ''}`}
               >
-                {notes}
-                <p>הנתונים מתעדכנים מעת לעת.</p>
-                <p>
-                  צטטו אותנו: מרכז השילוב לקיימות, NZO. אתר הדאטה של NZO.{' '}
-                  {title}.
-                </p>
-              </PopoverContent>
-            </Popover>
+                {title}
+              </h3>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={`מקור והערות: ${title}`}
+                    className="shrink-0 rounded-full text-[#A1A1A1] focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    <Info size={21} />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent
+                  dir="rtl"
+                  className="z-50 max-h-[70vh] max-w-[calc(100vw-40px)] space-y-2 overflow-y-auto text-sm"
+                  align="start"
+                >
+                  {notes}
+                  <p>הנתונים מתעדכנים מעת לעת.</p>
+                  <p>
+                    צטטו אותנו: מרכז השילוב לקיימות, NZO. אתר הדאטה של NZO.{' '}
+                    {title}.
+                  </p>
+                </PopoverContent>
+              </Popover>
+            </div>
+            {filters}
           </div>
-          {filters}
-        </div>
-        <div className="flex shrink-0 items-start gap-2 md:gap-4">
+        )}
+        <div
+          className={`flex shrink-0 items-start gap-2 md:gap-4 ${actionsOnly ? 'ms-auto mb-2' : ''} ${compactMobile || actionsOnly ? 'max-md:[&_img]:size-5 max-md:[&_svg]:size-5' : ''}`}
+        >
           <Link
             to="/api-docs"
             hash={apiHash}
@@ -91,7 +112,7 @@ export function ChartCard({
             type="button"
             disabled={exporting}
             onClick={() => void download()}
-            aria-label={`הורדת Excel: ${title}`}
+            aria-label={`הורדת ${exportFormat}: ${title}`}
             className="rounded focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
           >
             {exporting ? (
@@ -276,20 +297,24 @@ export function ModeSwitch({
   value,
   onChange,
   options,
+  fullWidth = false,
 }: {
+  fullWidth?: boolean
   value: string
   onChange: (value: string) => void
   options: { value: string; label: string }[]
 }) {
   return (
-    <div className="mt-4 mb-4 flex w-fit max-w-full gap-1 rounded-full bg-[#F8F8F8] p-1 shadow-[inset_0px_4px_10px_0px_#0000001A] md:p-[6px]">
+    <div
+      className={`flex max-w-full gap-1 rounded-full p-1 md:p-[6px] ${fullWidth ? 'w-full border bg-white shadow-md' : 'my-4 w-fit bg-[#F8F8F8] shadow-[inset_0px_4px_10px_0px_#0000001A]'}`}
+    >
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`rounded-full px-2 py-[2px] text-xs font-black focus-visible:outline-2 focus-visible:outline-offset-2 md:px-5 md:py-[6px] md:text-base ${value === option.value ? 'bg-[#59687D] text-white' : 'text-[#59687D] hover:bg-[#59687D] hover:text-white'}`}
+          className={`rounded-full px-2 font-black focus-visible:outline-2 focus-visible:outline-offset-2 md:px-5 md:py-[6px] md:text-base ${fullWidth ? 'flex-1 py-1.5 text-sm' : 'py-[2px] text-xs'} ${value === option.value ? 'bg-[#59687D] text-white' : 'text-[#59687D] hover:bg-[#59687D] hover:text-white'}`}
         >
           {option.label}
         </button>
@@ -310,20 +335,24 @@ export function EmptyChart() {
 }
 
 export function Legend({
+  stacked = false,
   series,
   hidden,
   hovered,
   onToggle,
   onHover,
 }: {
-  series: { key: string; label: string; color: string }[]
+  stacked?: boolean
+  series: { key: string; label: string; color: string; marker?: 'line' }[]
   hidden: string[]
   hovered: string | null
   onToggle: (key: string) => void
   onHover: (key: string | null) => void
 }) {
   return (
-    <div className="mt-4 flex flex-row-reverse flex-wrap justify-end gap-4">
+    <div
+      className={`mt-4 flex ${stacked ? 'flex-col items-start gap-1' : 'flex-row-reverse flex-wrap justify-end gap-4'}`}
+    >
       {series.map((item) => (
         <button
           key={item.key}
@@ -334,7 +363,7 @@ export function Legend({
           onMouseLeave={() => onHover(null)}
           onFocus={() => onHover(item.key)}
           onBlur={() => onHover(null)}
-          className="flex items-center gap-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-4"
+          className={`flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 ${stacked ? 'text-xs font-bold' : 'text-sm'}`}
           style={{
             opacity: hidden.includes(item.key)
               ? 0.4
@@ -344,7 +373,7 @@ export function Legend({
           }}
         >
           <span
-            className="size-2 shrink-0 rounded-full"
+            className={`shrink-0 rounded-full ${item.marker === 'line' ? 'h-0.5 w-2' : 'size-2'}`}
             style={{ background: item.color }}
           />
           {item.label}
