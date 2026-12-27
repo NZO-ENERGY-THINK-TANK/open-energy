@@ -11,6 +11,7 @@ from app.api.v1 import api_catalog
 from app.api.v1 import data_files
 from app.api.v1 import energy
 from app.api.v1 import energy_overview
+from app.api.v1 import municipalities
 from app.api.v1 import private_suppliers
 from app.api.v1 import renewable_mix
 from app.api.v1 import renewable_transition
@@ -102,6 +103,7 @@ app.include_router(energy_overview.router, prefix="/api/v1")
 app.include_router(energy.router, prefix="/api/v1")
 app.include_router(data_files.router, prefix="/api/v1")
 app.include_router(renewable_mix.router, prefix="/api/v1")
+app.include_router(municipalities.router, prefix="/api/v1")
 app.include_router(renewable_transition.router, prefix="/api/v1")
 app.include_router(renewable_potential_industry.router, prefix="/api/v1")
 app.include_router(smp.router, prefix="/api/v1")

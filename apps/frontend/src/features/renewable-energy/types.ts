@@ -1,4 +1,37 @@
-export type RenewableEnergyTopic = 'production' | 'facilities' | 'requests'
+export type RenewableEnergyTopic =
+  'production' | 'municipalities' | 'facilities' | 'requests'
+
+type SolarCapacity = {
+  installed_mw: number
+  remaining_mw: number
+  potential_mw: number
+}
+export type SolarCategory = SolarCapacity & {
+  category: string
+  share_percent: number | null
+  utilization_percent: number | null
+  national_utilization_percent: number | null
+}
+export type SolarProfile = SolarCapacity & {
+  id: number
+  name: string
+  categories: SolarCategory[]
+}
+export type Municipality = SolarProfile & {
+  similar: SolarProfile[]
+  history: {
+    year: number
+    installation_count: number
+    installed_mw: number
+    national_mean_installation_count: number
+    national_mean_installed_mw: number
+  }[]
+  coverage: {
+    first_connection_date: string
+    last_connection_date: string
+    national_authority_count: number
+  }
+}
 export type ChartMetric = 'capacity' | 'count'
 export type DateRange = { start_date: string; end_date: string }
 export type RenewableFilters = {

@@ -410,6 +410,23 @@ export const endpoints: ApiEndpoint[] = [
 }`,
   },
   {
+    id: 'municipalities',
+    title: 'תצוגה יישובית – פוטנציאל סולארי וחיבורים לרשת',
+    description:
+      'Solar potential (installed + remaining MW), utilization and weighted national rates by category, ranked similar authorities, and annual new connections with national means. Missing rates are null. The last year may be partial; see coverage.last_connection_date.',
+    method: 'GET',
+    path: '/api/v1/municipalities/{id}',
+    parameters: [
+      'id (required, positive integer; Ministry authority code, e.g. 5000)',
+    ],
+    responseExample: `{
+  "id": 5000, "name": "תל אביב - יפו",
+  "installed_mw": 15.7, "remaining_mw": 540.1, "potential_mw": 555.8,
+  "categories": [...], "similar": [...], "history": [...],
+  "coverage": { "last_connection_date": "2026-10-30", ... }
+}`,
+  },
+  {
     id: 'installed-capacity-cumulative',
     title: 'הספק מותקן (מצטבר) של מתקנים לייצור אנרגיות מתחדשות',
     description:

@@ -2,6 +2,7 @@ import renewableStart from '@/assets/heroes/renewable-start.png'
 import renewableMiddle from '@/assets/heroes/renewable-middle.png'
 import renewableEnd from '@/assets/heroes/renewable-end.png'
 import renewableProductionIcon from '@/assets/icons/renewable-production.svg'
+import municipalityIcon from '@/assets/icons/renewable-municipalities.svg'
 import renewableFacilitiesIcon from '@/assets/icons/renewable-facilities.svg'
 import renewableRequestsIcon from '@/assets/icons/renewable-requests.svg'
 import { Button } from '@/components/ui/button'
@@ -14,6 +15,13 @@ const topics = [
     icon: renewableProductionIcon,
     width: 32,
     height: 32,
+  },
+  {
+    value: 'municipalities',
+    label: 'תצוגה יישובית',
+    icon: municipalityIcon,
+    width: 28,
+    height: 28,
   },
   {
     value: 'facilities',
@@ -41,13 +49,16 @@ export default function RenewableEnergyHero({
   onSelect: (topic: RenewableEnergyTopic) => void
   id: string
 }) {
+  const local = topic === 'municipalities'
   return (
     <section
       aria-labelledby={`${id}-heading`}
       className="min-h-[500px] overflow-hidden rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] md:rounded-[40px]"
     >
       <div className="relative z-10 flex min-h-[500px] flex-col-reverse md:flex-row">
-        <div className="w-full p-6 text-right md:p-[60px] md:pb-[30px]">
+        <div
+          className={`w-full p-6 text-right md:p-[60px] md:pb-[30px] ${local ? 'md:pt-24' : ''}`}
+        >
           <h1
             id={`${id}-heading`}
             className="text-2xl font-bold text-[#484C56] md:text-3xl"
@@ -55,11 +66,13 @@ export default function RenewableEnergyHero({
             אנרגיה מתחדשת
           </h1>
           <div className="my-3 h-1 w-[46px] bg-[#276E4E] md:my-5" />
-          <p className="w-full max-w-[1043px] text-base leading-[140%] text-[#484C56] md:text-xl">
+          <p
+            className={`w-full max-w-[1043px] text-base leading-[140%] text-[#484C56] md:text-xl ${local ? 'md:w-1/2' : ''}`}
+          >
             בחלק זה תוכלו למצוא נתונים על תהליך המעבר לשימוש במקורות אנרגיה
             מתחדשים, מגמות הייצור והחיבור של מתקני אנרגיה מתחדשת לרשת.
           </p>
-          <div className="mt-10 md:mt-20">
+          <div className={local ? 'mt-10 md:mt-24 xl:mt-36' : 'mt-10 md:mt-20'}>
             <h2
               id={`${id}-topics`}
               className="mb-2 text-lg font-bold text-[#276E4E] md:mb-4 md:text-2xl"
@@ -68,7 +81,7 @@ export default function RenewableEnergyHero({
             </h2>
             <fieldset
               aria-labelledby={`${id}-topics`}
-              className="flex flex-wrap gap-2 md:gap-3"
+              className={`flex flex-wrap gap-2 md:gap-3 ${local ? 'max-md:flex-col max-md:items-start' : ''}`}
             >
               {topics.map((item) => (
                 <Button
@@ -98,10 +111,10 @@ export default function RenewableEnergyHero({
             </fieldset>
           </div>
         </div>
-        {topic === 'production' && (
+        {(topic === 'production' || local) && (
           <div
             aria-hidden="true"
-            className="relative flex w-full justify-between gap-4 p-6 md:p-[30px] md:pr-0"
+            className={`flex w-full justify-between gap-4 p-6 md:p-[30px] md:pr-0 ${local ? 'md:absolute md:top-0 md:left-0 md:w-[47%] md:max-w-[580px]' : 'relative'}`}
           >
             {images.map((image, index) => (
               <div key={image} className="w-full">
@@ -110,7 +123,11 @@ export default function RenewableEnergyHero({
                   width={192}
                   height={308}
                   alt=""
-                  className={`w-full md:h-[308px] md:w-[192px] ${index === 1 ? 'mt-20 md:mt-40' : ''}`}
+                  className={
+                    local
+                      ? 'w-full max-w-[192px] md:mt-10'
+                      : `w-full md:h-[308px] md:w-[192px] ${index === 1 ? 'mt-20 md:mt-40' : ''}`
+                  }
                 />
               </div>
             ))}

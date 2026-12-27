@@ -5,6 +5,9 @@ import RenewableEnergyHero from '@/features/renewable-energy/RenewableEnergyHero
 import ProductionSection from '@/features/renewable-energy/ProductionSection'
 import type { RenewableEnergyTopic } from '@/features/renewable-energy/types'
 
+const MunicipalitySection = lazy(
+  () => import('@/features/renewable-energy/MunicipalitySection'),
+)
 const FacilitiesSection = lazy(
   () => import('@/features/renewable-energy/FacilitiesSection'),
 )
@@ -45,8 +48,10 @@ export default function RenewableEnergy() {
               <ProductionSection />
             ) : topic === 'facilities' ? (
               <FacilitiesSection />
-            ) : (
+            ) : topic === 'requests' ? (
               <ConnectionRequestsSection />
+            ) : (
+              <MunicipalitySection />
             )}
           </Suspense>
         </section>
