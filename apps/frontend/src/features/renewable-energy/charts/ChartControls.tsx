@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
+import * as Tooltip from '@radix-ui/react-tooltip'
 import { Link } from '@tanstack/react-router'
 import { ChevronDown, Info, Loader2 } from 'lucide-react'
 import apiIcon from '@/assets/icons/api.png'
@@ -343,42 +344,84 @@ export function Legend({
   onHover,
 }: {
   stacked?: boolean
-  series: { key: string; label: string; color: string; marker?: 'line' }[]
-  hidden: string[]
+  series: {
+    key: string
+    label: string
+    color: string
+    marker?: 'line'
+    explanation?: string
+  }[]
+  hidden?: string[]
   hovered: string | null
-  onToggle: (key: string) => void
+  onToggle?: (key: string) => void
   onHover: (key: string | null) => void
 }) {
   return (
     <div
       className={`mt-4 flex ${stacked ? 'flex-col items-start gap-1' : 'flex-row-reverse flex-wrap justify-end gap-4'}`}
     >
-      {series.map((item) => (
-        <button
-          key={item.key}
-          type="button"
-          aria-pressed={!hidden.includes(item.key)}
-          onClick={() => onToggle(item.key)}
-          onMouseEnter={() => onHover(item.key)}
-          onMouseLeave={() => onHover(null)}
-          onFocus={() => onHover(item.key)}
-          onBlur={() => onHover(null)}
-          className={`flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 ${stacked ? 'text-xs font-bold' : 'text-sm'}`}
-          style={{
-            opacity: hidden.includes(item.key)
-              ? 0.4
-              : hovered && hovered !== item.key
-                ? 0.3
-                : 1,
-          }}
-        >
-          <span
-            className={`shrink-0 rounded-full ${item.marker === 'line' ? 'h-0.5 w-2' : 'size-2'}`}
-            style={{ background: item.color }}
-          />
-          {item.label}
-        </button>
-      ))}
+      {series.map((item) => {
+        const isHidden = hidden?.includes(item.key)
+        const entryProps = {
+          onMouseEnter: () => onHover(item.key),
+          onMouseLeave: () => onHover(null),
+          onFocus: () => onHover(item.key),
+          onBlur: () => onHover(null),
+          className: `flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 ${stacked ? 'text-xs font-bold' : 'text-sm'}`,
+          style: {
+            opacity: isHidden ? 0.4 : hovered && hovered !== item.key ? 0.3 : 1,
+          },
+        }
+        const label = (
+          <>
+            <span
+              className={`shrink-0 rounded-full ${item.marker === 'line' ? 'h-0.5 w-2' : 'size-2'}`}
+              style={{ background: item.color }}
+            />
+            {item.label}
+          </>
+        )
+
+        return item.explanation ? (
+          <Tooltip.Provider key={item.key}>
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <span
+                  {...entryProps}
+                  tabIndex={0}
+                  className={`${entryProps.className} cursor-help`}
+                >
+                  {label}
+                </span>
+              </Tooltip.Trigger>
+              <Tooltip.Portal>
+                <Tooltip.Content
+                  dir="rtl"
+                  sideOffset={6}
+                  collisionPadding={10}
+                  className="z-50 max-w-72 rounded-lg border bg-white p-3 text-sm shadow-lg"
+                >
+                  {item.explanation}
+                </Tooltip.Content>
+              </Tooltip.Portal>
+            </Tooltip.Root>
+          </Tooltip.Provider>
+        ) : onToggle ? (
+          <button
+            {...entryProps}
+            key={item.key}
+            type="button"
+            aria-pressed={!isHidden}
+            onClick={() => onToggle(item.key)}
+          >
+            {label}
+          </button>
+        ) : (
+          <span {...entryProps} key={item.key}>
+            {label}
+          </span>
+        )
+      })}
     </div>
   )
 }
