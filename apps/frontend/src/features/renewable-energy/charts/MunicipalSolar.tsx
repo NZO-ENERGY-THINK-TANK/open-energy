@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Grid } from 'antd'
 import * as Tooltip from '@radix-ui/react-tooltip'
+import { ExternalLink } from 'lucide-react'
 import { Pie, PieChart, ResponsiveContainer } from 'recharts'
 import { exportMunicipalRows, municipalApiHash } from '../municipalExport'
 import type { SolarCategory, SolarProfile } from '../types'
@@ -54,27 +55,30 @@ function solarControls(
           'מימוש ארצי (%)': c.national_utilization_percent,
         })),
       ),
+    notesClassName:
+      'w-[226px] space-y-0 border-[#DEDEDE] bg-white px-3 py-6 text-right text-[11px]/4 text-[#59687D] shadow-[0px_2px_30px_2px_#99BF4140] [&>p:last-child]:pt-2',
     notes: (
       <>
-        <p>
-          מקור: משרד האנרגיה והתשתיות. הנתונים כוללים גגות וקירוי, ללא ספירה
-          כפולה של קטגוריות משנה.
+        <p className="pb-2">
+          מקור:{' '}
+          <a
+            href="https://www.gov.il/he/departments/ministry_of_energy/govil-landing-page"
+            className="text-[#484C56] underline"
+          >
+            משרד האנרגיה והתשתיות{' '}
+            <ExternalLink aria-hidden="true" className="inline size-3" />
+          </a>
         </p>
         <p>
-          בתצוגה זו סך הפוטנציאל הוא ההספק המותקן בתוספת הפוטנציאל מימוש. אחוז
+          הנתונים כוללים גגות וקירוי, ללא ספירה כפולה של קטגוריות משנה.
+          <br />
+          בתצוגה זו סך הפוטנציאל הוא ההספק המותקן בתוספת הפוטנציאל למימוש. אחוז
           המימוש הוא חלקו של ההספק המותקן מתוך הסך הזה.
+          <br />
+          {chart === 'potential'
+            ? 'הטבעת החיצונית מציגה את חלקה של כל קטגוריה בסך הפוטנציאל. הטבעת הפנימית מציגה את החלוקה בין הספק מותקן לפוטנציאל מימוש.'
+            : 'הקו מסמן את שיעור המימוש הארצי בקטגוריה, לפי סך ההספק המותקן בארץ חלקי סך הפוטנציאל בארץ. מקף מציין שאין פוטנציאל לחישוב שיעור המימוש.'}
         </p>
-        {chart === 'potential' ? (
-          <p>
-            הטבעת החיצונית מציגה את חלקה של כל קטגוריה בסך הפוטנציאל. הטבעת
-            הפנימית מציגה את החלוקה בין הספק מותקן לפוטנציאל מימוש.
-          </p>
-        ) : (
-          <p>
-            הקו מסמן את שיעור המימוש הארצי בקטגוריה, לפי סך ההספק המותקן בארץ
-            חלקי סך הפוטנציאל בארץ. מקף מציין שאין פוטנציאל לחישוב שיעור המימוש.
-          </p>
-        )}
       </>
     ),
   }

@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import { ChevronDown, Info } from 'lucide-react'
 import ChartDataActions from '@/components/data/ChartDataActions'
+import { cn } from '@/lib/utils'
 import {
   Popover,
   PopoverContent,
@@ -14,6 +15,7 @@ export function ChartCard({
   onExport,
   exportFormat = 'Excel',
   notes,
+  notesClassName,
   filters,
   compactMobile = false,
   actionsOnly = false,
@@ -24,6 +26,7 @@ export function ChartCard({
   onExport: () => Promise<void>
   exportFormat?: 'Excel' | 'CSV'
   notes: ReactNode
+  notesClassName?: string
   filters?: ReactNode
   compactMobile?: boolean
   actionsOnly?: boolean
@@ -66,8 +69,12 @@ export function ChartCard({
                 </PopoverTrigger>
                 <PopoverContent
                   dir="rtl"
-                  className="z-50 max-h-[70vh] max-w-[calc(100vw-40px)] space-y-2 overflow-y-auto text-sm"
+                  className={cn(
+                    'z-50 max-h-[70vh] max-w-[calc(100vw-40px)] space-y-2 overflow-y-auto text-sm',
+                    notesClassName,
+                  )}
                   align="start"
+                  collisionPadding={16}
                 >
                   {notes}
                   <p>הנתונים מתעדכנים מעת לעת.</p>
