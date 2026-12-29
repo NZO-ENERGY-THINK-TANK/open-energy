@@ -51,6 +51,7 @@ export default function MunicipalitySearch({
       </label>
       <Select<number, (typeof options)[number]>
         id={inputId}
+        className="[&_input]:text-[16px]!"
         direction="rtl"
         value={municipalityNamesById[id] ? id : undefined}
         placeholder="חיפוש יישוב"
