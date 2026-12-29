@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useId, useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Loader2, X } from 'lucide-react'
@@ -14,39 +14,35 @@ import {
 import { submitUsageReason } from './api'
 import type { UsageReason } from './api'
 
-const sessionKey = 'newsletter-submitted'
 const interests = [
   { reason: 1, label: 'פרטי' },
   { reason: 2, label: 'אקדמי' },
   { reason: 3, label: 'עיתונאי' },
   { reason: 4, label: 'עסקי' },
+  { reason: 6, label: 'ממשלתי' },
   { reason: 5, label: 'אחר' },
 ] as const
 
 export default function UsageSurveyPopup() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(() => {
+    try {
+      return !localStorage.getItem('usage-survey-seen')
+    } catch {
+      return true
+    }
+  })
   const [isPending, setIsPending] = useState(false)
   const [selectedReason, setSelectedReason] = useState<UsageReason>()
   const [error, setError] = useState<string>()
   const id = useId()
 
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem(sessionKey)) return
-    } catch {
-      // The optional survey still works when browser storage is unavailable.
-    }
-    const timer = window.setTimeout(() => setIsOpen(true), 1000)
-    return () => window.clearTimeout(timer)
-  }, [])
-
-  const finishSurvey = () => {
-    try {
-      sessionStorage.setItem(sessionKey, 'true')
-    } catch {
-      // Storage restrictions must not prevent visitors from continuing.
-    }
+  const closeSurvey = () => {
     setIsOpen(false)
+    try {
+      localStorage.setItem('usage-survey-seen', 'true')
+    } catch {
+      // Storage restrictions must not prevent visitors from closing the survey.
+    }
   }
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
@@ -55,14 +51,14 @@ export default function UsageSurveyPopup() {
     setError(undefined)
 
     if (selectedReason === undefined) {
-      finishSurvey()
+      closeSurvey()
       return
     }
 
     setIsPending(true)
     try {
       await submitUsageReason(selectedReason)
-      finishSurvey()
+      closeSurvey()
     } catch {
       setError(
         'לא ניתן לשלוח את התשובה כרגע. אפשר לנסות שוב או לסגור ולהמשיך לגלוש.',
@@ -76,7 +72,7 @@ export default function UsageSurveyPopup() {
     <Dialog
       open={isOpen}
       onOpenChange={(open) => {
-        if (!isPending) setIsOpen(open)
+        if (!open && !isPending) closeSurvey()
       }}
     >
       <DialogContent
@@ -99,11 +95,11 @@ export default function UsageSurveyPopup() {
 
         <DialogHeader className="gap-0 text-right">
           <DialogTitle className="pr-0 pl-3 text-[28px] leading-tight font-extrabold text-[#484C56] md:text-[34px]">
-            השימוש באתר חופשי וללא עלות!
+            עזרו לנו להכיר את קהילת המשתמשים שלנו
           </DialogTitle>
           <div className="my-4 mr-0 h-1 w-[46px] bg-[#276E4E]" />
           <DialogDescription className="mb-6 text-base leading-relaxed text-gray-600">
-            לאיזה צורך השימוש שלך באתר?
+            לאיזה צורך את/ה משתמש/ת באתר?
           </DialogDescription>
         </DialogHeader>
 
@@ -141,11 +137,7 @@ export default function UsageSurveyPopup() {
 
           <p className="text-sm text-gray-600">
             המענה לסקר אינו חובה. למידע על השימוש בנתונים, ראו את{' '}
-            <Link
-              to="/terms"
-              className="underline"
-              onClick={() => setIsOpen(false)}
-            >
+            <Link to="/terms" className="underline" onClick={closeSurvey}>
               מדיניות הפרטיות
             </Link>
             .

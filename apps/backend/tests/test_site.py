@@ -156,7 +156,7 @@ class SiteFormTests(OfflineSiteTestCase):
         self.assertEqual(json.loads(self.forwarded[0].content), {**payload, "reason": 3})
 
     async def test_newsletter_accepts_integer_numbers_and_whole_integer_strings(self):
-        for reason in (1, 5, 2.0, "1", " 5 ", "+4", "02"):
+        for reason in (1, 5, 6, 2.0, "1", " 5 ", "+4", "02", "6"):
             with self.subTest(reason=reason):
                 self.assert_result(
                     await self.client.post("/api/newsletter-track", json={"reason": reason}),
@@ -167,7 +167,7 @@ class SiteFormTests(OfflineSiteTestCase):
                 self.assertEqual(forwarded_reason, int(reason))
 
     async def test_newsletter_rejects_out_of_range_coercions_and_partial_numbers(self):
-        for reason in (0, 6, -1, 1.5, "2junk", "2.0", "1e0", "", None, True, False, [], {}):
+        for reason in (0, 7, -1, 1.5, "2junk", "2.0", "1e0", "", None, True, False, [], {}):
             with self.subTest(reason=reason):
                 self.assert_result(
                     await self.client.post("/api/newsletter-track", json={"reason": reason}),
