@@ -67,9 +67,9 @@ export default function InterestSection() {
                     href={article.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`למאמר: ${article.title} (נפתח בחלון חדש)`}
+                    aria-label={`לקריאה: ${article.title} (נפתח בחלון חדש)`}
                   >
-                    למאמר{' '}
+                    לקריאה{' '}
                     <span aria-hidden="true" className="mr-2">
                       &gt;
                     </span>

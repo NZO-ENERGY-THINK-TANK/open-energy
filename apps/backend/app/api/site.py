@@ -121,7 +121,7 @@ def _newsletter_payload(body: dict[str, Any]) -> dict[str, Any]:
         reason = int(reason)
     elif type(reason) not in (int, float):
         raise ValueError("Invalid reason")
-    if reason not in (1, 2, 3, 4, 5):
+    if reason not in (1, 2, 3, 4, 5, 6):
         raise ValueError("Invalid reason")
     return {**body, "reason": int(reason)}
 
