@@ -40,16 +40,19 @@ export function ChartCard({
       className={`min-w-0 rounded-2xl border border-[#E9C863] bg-white p-6 ${actionsOnly ? 'max-md:p-4' : compactMobile ? 'max-md:px-4 max-md:py-7' : ''}`}
     >
       <header
-        className={`flex items-start justify-between gap-3 md:flex-row ${compactMobile ? 'max-md:gap-1.5' : 'flex-col'}`}
+        className={cn(
+          'flex flex-col items-center justify-between gap-3 md:flex-row',
+          compactMobile && 'max-md:items-start max-md:gap-1.5',
+        )}
       >
         {actionsOnly ? (
           <h3 id={id} className="sr-only">
             {title}
           </h3>
         ) : (
-          <div className="mb-3 flex min-w-0 flex-col gap-2">
+          <div className="flex w-full min-w-0 flex-col gap-2">
             <div
-              className={`flex items-center gap-2 ${compactMobile ? 'max-md:gap-1 md:mb-4' : 'mb-4'}`}
+              className={`flex items-center gap-2 ${compactMobile ? 'max-md:gap-1 md:mb-4' : ''}`}
             >
               <h3
                 id={id}
@@ -85,7 +88,6 @@ export function ChartCard({
                 </PopoverContent>
               </Popover>
             </div>
-            {filters}
           </div>
         )}
         <ChartDataActions
@@ -93,9 +95,11 @@ export function ChartCard({
           apiHash={apiHash}
           onExport={onExport}
           exportFormat={exportFormat}
-          // className={`md:gap-4 ${actionsOnly ? 'ms-auto mb-2' : ''} ${compactMobile || actionsOnly ? 'max-md:[&_img]:size-5 max-md:[&>a]:size-6 max-md:[&>button]:size-6' : ''}`}
+          className="max-md:order-first max-md:w-full max-md:flex-row max-md:justify-end"
         />
       </header>
+      {filters}
+
       {children}
     </section>
   )

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Grid } from 'antd'
 import * as Tooltip from '@radix-ui/react-tooltip'
-import { ExternalLink } from 'lucide-react'
+import { ChevronDown, ExternalLink } from 'lucide-react'
 import { Pie, PieChart, ResponsiveContainer } from 'recharts'
 import { exportMunicipalRows, municipalApiHash } from '../municipalExport'
 import type { SolarCategory, SolarProfile } from '../types'
@@ -22,6 +22,25 @@ const palette = [
   '#B4714F',
   '#466877',
 ]
+const sectors = [
+  { name: 'מתחמים ציבוריים', fill: '#ED6A5C' },
+  { name: 'מתחמים פרטיים', fill: '#154B0F' },
+  { name: 'אחר', fill: '#28698E' },
+]
+
+// The API classifies by use, not ownership; keep ambiguous uses under Other.
+const sectorByUse: Partial<Record<string, number>> = {
+  ציבורי: 0,
+  'רשות מקומית': 0,
+  'מוסדות חינוך': 0,
+  'תשתיות ומתקנים הנדסיים': 0,
+  מגורים: 1,
+  תעשייה: 1,
+  תעשיה: 1,
+  'מסחר, משרדים ותיירות': 1,
+  חקלאות: 1,
+}
+
 const thresholds = { orangeFrom: 20, greenFrom: 80 }
 const format = new Intl.NumberFormat('he-IL', { maximumFractionDigits: 1 })
 const percent = (rate: number | null) =>
@@ -76,7 +95,7 @@ function solarControls(
           המימוש הוא חלקו של ההספק המותקן מתוך הסך הזה.
           <br />
           {chart === 'potential'
-            ? 'הטבעת החיצונית מציגה את חלקה של כל קטגוריה בסך הפוטנציאל. הטבעת הפנימית מציגה את החלוקה בין הספק מותקן לפוטנציאל מימוש.'
+            ? 'הטבעת החיצונית מציגה את חלקה של כל קטגוריה בסך הפוטנציאל. הטבעת הפנימית מקבצת את הקטגוריות למגזרים לפי סיווג השימוש, לא לפי בעלות בפועל.'
             : 'הקו מסמן את שיעור המימוש הארצי בקטגוריה, לפי סך ההספק המותקן בארץ חלקי סך הפוטנציאל בארץ. מקף מציין שאין פוטנציאל לחישוב שיעור המימוש.'}
         </p>
       </>
@@ -104,37 +123,41 @@ export function PotentialChart({ profile }: { profile: SolarProfile }) {
     return () => document.removeEventListener('pointerdown', dismiss)
   }, [selected])
   // Stable ring data keeps Recharts from remounting the tapped sector on hover.
-  const outer = useMemo(
-    () =>
-      profile.categories.map((c, i) => ({
-        name: c.category,
-        value: c.potential_mw,
-        fill: palette[i % palette.length],
-        share: c.share_percent,
-      })),
-    [profile.categories],
-  )
-  const inner = useMemo(
-    () => [
-      { name: 'הספק מותקן', value: profile.installed_mw, fill: '#216444' },
-      { name: 'פוטנציאל מימוש', value: profile.remaining_mw, fill: '#77B9D8' },
-    ],
-    [profile.installed_mw, profile.remaining_mw],
-  )
-  const active = [...outer, ...inner].find(
-    (item) => item.name === (hovered ?? selected),
-  )
+  const { outer, inner } = useMemo(() => {
+    const items = profile.categories.map((category, index) => ({
+      name: category.category,
+      value: category.potential_mw,
+      fill: palette[index % palette.length],
+      share: category.share_percent,
+      sector: sectorByUse[category.category] ?? 2,
+    }))
+    const inner = sectors.map((sector, index) => {
+      const itemsInSector = items.filter((item) => item.sector === index)
+      return {
+        ...sector,
+        key: `sector-${index}`,
+        items: itemsInSector,
+        value: itemsInSector.reduce((sum, item) => sum + item.value, 0),
+      }
+    })
+    return { outer: inner.flatMap((sector) => sector.items), inner }
+  }, [profile.categories])
+  const activeKey = hovered ?? selected
+  const active =
+    inner.find((sector) => sector.key === activeKey) ??
+    outer.find((item) => item.name === activeKey)
   function select(name: string) {
     setHovered(null)
     setSelected(name)
   }
   const rings = useMemo(() => {
-    function interactions(items: { name: string }[]) {
+    function interactions(items: { name: string; key?: string }[]) {
       return {
         onMouseEnter: (_: unknown, index: number) =>
-          setHovered(items[index].name),
+          setHovered(items[index].key ?? items[index].name),
         onMouseLeave: () => setHovered(null),
-        onClick: (_: unknown, index: number) => select(items[index].name),
+        onClick: (_: unknown, index: number) =>
+          select(items[index].key ?? items[index].name),
       }
     }
     return (
@@ -146,7 +169,7 @@ export function PotentialChart({ profile }: { profile: SolarProfile }) {
             dataKey="value"
             startAngle={90}
             endAngle={-270}
-            innerRadius="58%"
+            innerRadius="60%"
             outerRadius="98%"
             isAnimationActive={false}
           />
@@ -156,7 +179,7 @@ export function PotentialChart({ profile }: { profile: SolarProfile }) {
             dataKey="value"
             startAngle={90}
             endAngle={-270}
-            innerRadius="42%"
+            innerRadius="41%"
             outerRadius="51%"
             isAnimationActive={false}
           />
@@ -166,7 +189,7 @@ export function PotentialChart({ profile }: { profile: SolarProfile }) {
   }, [outer, inner])
   return (
     <ChartCard
-      title={`פוטנציאל סולארי לפי שימושים – ${profile.name}`}
+      title="פוטנציאל מימוש לפי סקטורים"
       {...solarControls(profile, 'potential')}
     >
       {!profile.potential_mw ? (
@@ -181,64 +204,84 @@ export function PotentialChart({ profile }: { profile: SolarProfile }) {
             }
           }}
         >
-          <div
-            dir="ltr"
-            className="relative mx-auto aspect-square w-full max-w-[280px]"
-          >
-            <div className="pointer-events-none absolute inset-0 m-auto flex size-[40%] flex-col items-center justify-center text-center text-xs font-bold text-[#484C56] sm:text-sm">
-              <span>סה״כ</span>
-              <span>{format.format(profile.potential_mw)} MW</span>
-            </div>
-            {rings}
-            {active && (
-              <div className="pointer-events-none absolute inset-0 grid place-items-center">
-                <div
-                  role="status"
-                  dir="rtl"
-                  className="max-w-[80%] rounded-lg border border-[#E9C863] bg-white p-2 text-center text-sm shadow-md"
-                >
-                  <strong>{active.name}</strong>
-                  <div dir="ltr">
-                    {format.format(active.value)} MW ·{' '}
-                    {percent((active.value / profile.potential_mw) * 100)}
-                  </div>
-                </div>
+          <div className="@container relative">
+            <div
+              dir="ltr"
+              className="relative mx-auto aspect-square w-full max-w-[254px] @max-[28rem]:max-w-[220px]"
+            >
+              <div className="pointer-events-none absolute inset-0 m-auto flex size-[40%] flex-col items-center justify-center gap-0.5 text-center text-xs text-[#59687D]">
+                <span>סה״כ</span>
+                <strong className="text-sm text-[#484C56]">
+                  MW {format.format(profile.potential_mw)}
+                </strong>
               </div>
-            )}
+              {rings}
+            </div>
+            <div
+              role="status"
+              className="pointer-events-none flex h-14 justify-center @[28rem]:absolute @[28rem]:top-4 @[28rem]:right-1 @[28rem]:h-auto"
+            >
+              {active && (
+                <div
+                  dir="rtl"
+                  className="rounded-lg border border-[#F88B32] bg-[#F8F8F8] px-3 py-1 text-center text-sm text-[#59687D] shadow-lg"
+                >
+                  <div>
+                    {active.name} |{' '}
+                    <bdi>
+                      {percent((active.value / profile.potential_mw) * 100)}
+                    </bdi>
+                  </div>
+                  <strong dir="ltr" className="block">
+                    {format.format(active.value)} MW
+                  </strong>
+                </div>
+              )}
+            </div>
           </div>
-          <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-[#484C56]">
-            {inner.map((item) => (
-              <button
-                type="button"
-                key={item.name}
-                className="flex min-h-7 items-center gap-1"
-                aria-pressed={selected === item.name}
-                onClick={() => select(item.name)}
+          <div dir="rtl" className="mt-7 flex flex-col gap-3 text-sm">
+            {inner.map((sector, index) => (
+              <details
+                key={sector.key}
+                open={index === 0}
+                className="group rounded-lg border border-[#DEDEDE] px-3"
               >
-                <span
-                  className="size-2 rounded-full"
-                  style={{ background: item.fill }}
-                />
-                {item.name} <bdi>{format.format(item.value)} MW</bdi>
-              </button>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-[#59687D]">
-            {outer.map((item) => (
-              <button
-                key={item.name}
-                type="button"
-                aria-pressed={selected === item.name}
-                aria-label={`${item.name}: ${item.value} MW, ${percent(item.share)}`}
-                onClick={() => select(item.name)}
-                className="flex min-h-7 items-center gap-1 hover:underline aria-pressed:font-bold aria-pressed:underline"
-              >
-                <span
-                  className="size-2.5 shrink-0 rounded-full"
-                  style={{ background: item.fill }}
-                />
-                {item.name}
-              </button>
+                <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-2 font-semibold text-[#484C56] [&::-webkit-details-marker]:hidden">
+                  <span
+                    className="border-s-4 ps-2"
+                    style={{ borderColor: sector.fill }}
+                  >
+                    {sector.name}{' '}
+                    <bdi>
+                      {percent((sector.value / profile.potential_mw) * 100)}
+                    </bdi>
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    size={14}
+                    className="text-[#59687D] group-open:rotate-180"
+                  />
+                </summary>
+                <div className="grid gap-x-4 gap-y-1 pb-1 sm:grid-cols-2">
+                  {sector.items.map((item) => (
+                    <button
+                      key={item.name}
+                      type="button"
+                      aria-pressed={selected === item.name}
+                      aria-label={`${item.name}: ${format.format(item.value)} MW, ${percent(item.share)}`}
+                      onClick={() => select(item.name)}
+                      className="flex min-h-8 items-center gap-2 text-start font-medium text-[#59687D] hover:underline aria-pressed:font-bold aria-pressed:underline"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="size-2 shrink-0 rounded-full"
+                        style={{ background: item.fill }}
+                      />
+                      {item.name}
+                    </button>
+                  ))}
+                </div>
+              </details>
             ))}
           </div>
         </div>
