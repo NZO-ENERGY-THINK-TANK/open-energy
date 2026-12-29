@@ -1,7 +1,6 @@
-import { useMemo, useRef, useState } from 'react'
-import { Link } from '@tanstack/react-router'
+import { useMemo, useState } from 'react'
 import dayjs from 'dayjs'
-import { Download, Info, Loader2 } from 'lucide-react'
+import { Info } from 'lucide-react'
 import {
   CartesianGrid,
   Line,
@@ -12,8 +11,7 @@ import {
   YAxis,
 } from 'recharts'
 import type { TooltipContentProps } from 'recharts'
-import apiIcon from '@/assets/icons/api.svg'
-
+import ChartDataActions from '@/components/data/ChartDataActions'
 import { Button } from '@/components/ui/button'
 import QueryContent from '@/components/data/QueryContent'
 import ClimateDateRangeFilter from '../ClimateDateRangeFilter'
@@ -42,7 +40,7 @@ function ClimateTooltip({ active, payload, label }: TooltipContentProps) {
   return (
     <div
       dir="rtl"
-      className="w-56 rounded-lg border border-gray-200 bg-white p-3 text-right shadow-[0px_2px_30px_2px_#99BF4129]"
+      className="w-56 rounded-2xl border border-gray-200 bg-white p-3 text-right shadow-[0px_2px_30px_2px_#99BF4129]"
     >
       <div className="mb-2 border-b-2 text-xs text-gray-500">{label}</div>
       {[SERIES[1], SERIES[0]].map(({ key, label: name, color }) => {
@@ -194,9 +192,7 @@ export default function HeatLoadGenerationChart() {
   })
   const [hovered, setHovered] = useState<SeriesKey | null>(null)
   const [focused, setFocused] = useState<SeriesKey | null>(null)
-  const [isExporting, setIsExporting] = useState(false)
-  const [exportError, setExportError] = useState(false)
-  const exportLock = useRef(false)
+
   const highlighted = hovered ?? focused
   const view = getClimateView(range)
   const query = useHeatLoadGeneration(range, view)
@@ -205,25 +201,10 @@ export default function HeatLoadGenerationChart() {
     response &&
     (response.start_date !== range.start || response.end_date !== range.end)
 
-  const download = async () => {
-    if (exportLock.current) return
-    exportLock.current = true
-    setIsExporting(true)
-    setExportError(false)
-    try {
-      await exportHeatLoadGeneration(range, view)
-    } catch {
-      setExportError(true)
-    } finally {
-      exportLock.current = false
-      setIsExporting(false)
-    }
-  }
-
   return (
     <section
       aria-labelledby="heat-generation-title"
-      className="min-w-0 rounded-[18px] border border-[#E9C863] bg-white p-6 md:rounded-[40px]"
+      className="min-w-0 rounded-2xl border border-[#E9C863] bg-white p-6"
     >
       <header className="mb-4 flex flex-col items-start justify-between gap-3 md:flex-row">
         <div className="max-w-full min-w-0">
@@ -267,41 +248,12 @@ export default function HeatLoadGenerationChart() {
           </div>
           <ClimateDateRangeFilter value={range} onChange={setRange} />
         </div>
-        <div className="flex shrink-0 items-center gap-3">
-          <Button asChild variant="ghost" size="icon">
-            <Link
-              to="/api-docs"
-              hash="heat-load-vs-generation"
-              aria-label="תיעוד API: ייצור חשמל אל מול עומס החום"
-            >
-              <img src={apiIcon} alt="" width={32} height={32} />
-            </Link>
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            disabled={isExporting}
-            onClick={() => void download()}
-            aria-label={
-              isExporting
-                ? 'מוריד נתונים'
-                : 'הורדת Excel: ייצור חשמל אל מול עומס החום'
-            }
-          >
-            {isExporting ? (
-              <Loader2 className="animate-spin" aria-hidden="true" />
-            ) : (
-              <Download size={20} aria-hidden="true" />
-            )}
-          </Button>
-        </div>
+        <ChartDataActions
+          title="ייצור חשמל אל מול עומס החום"
+          apiHash="heat-load-vs-generation"
+          onExport={() => exportHeatLoadGeneration(range, view)}
+        />
       </header>
-      {exportError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
-          הורדת הנתונים נכשלה. אפשר לנסות שוב באמצעות כפתור ההורדה.
-        </p>
-      )}
       <div className="grid min-h-[320px] items-center md:min-h-[480px]">
         <QueryContent
           isPending={query.isPending}

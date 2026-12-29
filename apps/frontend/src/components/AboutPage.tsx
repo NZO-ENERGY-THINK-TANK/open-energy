@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-6">
           <section
             aria-labelledby="about-nzo"
-            className="rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 py-10 md:rounded-[40px] md:px-[60px] md:py-[50px]"
+            className="rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 py-10 md:px-[60px] md:py-[50px]"
           >
             <div className="flex flex-col items-center gap-5 md:flex-row md:gap-8">
               <div className="flex w-full flex-col gap-3 md:gap-5">
@@ -130,7 +130,7 @@ export default function AboutPage() {
 
           <section
             aria-labelledby="about-contact"
-            className="rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 py-10 md:rounded-[40px] md:px-[60px] md:py-[50px]"
+            className="rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 py-10 md:px-[60px] md:py-[50px]"
           >
             <div className="flex flex-col items-center justify-between gap-5 md:flex-row md:gap-8">
               <div className="flex w-full flex-col gap-3 md:gap-5">

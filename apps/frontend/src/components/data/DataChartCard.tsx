@@ -1,8 +1,7 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import type { ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
-import { Download, Info, Loader2 } from 'lucide-react'
-import apiIcon from '@/assets/icons/api.svg'
+import { Info } from 'lucide-react'
+import ChartDataActions from './ChartDataActions'
 import { Button } from '@/components/ui/button'
 import {
   Popover,
@@ -32,21 +31,6 @@ export default function DataChartCard({
   children,
 }: DataChartCardProps) {
   const headingId = useId()
-  const [isExporting, setIsExporting] = useState(false)
-  const [exportError, setExportError] = useState(false)
-
-  const download = async () => {
-    if (isExporting) return
-    setIsExporting(true)
-    setExportError(false)
-    try {
-      await onExport()
-    } catch {
-      setExportError(true)
-    } finally {
-      setIsExporting(false)
-    }
-  }
 
   return (
     <section
@@ -85,48 +69,18 @@ export default function DataChartCard({
             </PopoverContent>
           </Popover>
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            asChild
-            variant="ghost"
-            size="icon"
-            className="text-[#59687D]"
-          >
-            <Link
-              to="/api-docs"
-              hash={apiHash}
-              aria-label={`תיעוד API: ${title}`}
-            >
-              <img src={apiIcon} width={32} height={32} alt="" />
-            </Link>
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="text-[#59687D]"
-            disabled={exportDisabled || isExporting}
-            onClick={() => void download()}
-            aria-label={
-              isExporting ? 'מוריד נתונים' : `הורדת ${exportFormat}: ${title}`
-            }
-          >
-            {isExporting ? (
-              <Loader2 size={20} className="animate-spin" aria-hidden="true" />
-            ) : (
-              <Download size={20} aria-hidden="true" />
-            )}
-          </Button>
-        </div>
+        <ChartDataActions
+          title={title}
+          apiHash={apiHash}
+          onExport={onExport}
+          exportDisabled={exportDisabled}
+          exportFormat={exportFormat}
+        />
       </header>
       {exportNote && (
         <p className="mb-3 text-sm text-[#59687D]">{exportNote}</p>
       )}
-      {exportError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
-          הורדת הנתונים נכשלה. אפשר לנסות שוב באמצעות כפתור ההורדה.
-        </p>
-      )}
+
       {children}
     </section>
   )

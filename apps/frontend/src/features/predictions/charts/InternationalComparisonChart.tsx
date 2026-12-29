@@ -1,13 +1,12 @@
 import { useMemo, useState } from 'react'
-import apiIcon from '@/assets/icons/api.svg'
+import ChartDataActions from '@/components/data/ChartDataActions'
 import QueryContent from '@/components/data/QueryContent'
 import {
   exportInternationalComparison,
   useInternationalComparison,
 } from '../api'
 import type { InternationalRegion } from '../types'
-import { Link } from '@tanstack/react-router'
-import { Download, Info } from 'lucide-react'
+import { Info } from 'lucide-react'
 import {
   Bar,
   BarChart,
@@ -354,20 +353,6 @@ export default function InternationalComparisonChart() {
             : hasCurrentShare,
     )
     .map((item) => item.key)
-  const [exporting, setExporting] = useState(false)
-  const [exportError, setExportError] = useState(false)
-  async function download() {
-    if (exporting) return
-    setExporting(true)
-    setExportError(false)
-    try {
-      await exportInternationalComparison(filters)
-    } catch {
-      setExportError(true)
-    } finally {
-      setExporting(false)
-    }
-  }
 
   return (
     <div className="w-full bg-white">
@@ -416,25 +401,13 @@ export default function InternationalComparisonChart() {
             </PopoverContent>
           </Popover>
         </div>
-        <div className="flex shrink-0 items-center justify-end gap-3 md:justify-start">
-          <button
-            type="button"
-            onClick={() => void download()}
-            disabled={exporting}
-            aria-label={exporting ? 'מוריד נתונים' : `ייצוא לאקסל: ${title}`}
-            className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-50"
-          >
-            <Download size={20} aria-hidden="true" />
-          </button>
-          <Link
-            to="/api-docs"
-            hash="renewables-delivery-4-international-renewable-comparison"
-            aria-label={`תיעוד API: ${title}`}
-            className="rounded focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            <img src={apiIcon} width={28} height={28} alt="" />
-          </Link>
-        </div>
+        <ChartDataActions
+          title={title}
+          apiHash="renewables-delivery-4-international-renewable-comparison"
+          onExport={() => exportInternationalComparison(filters)}
+          downloadFirst
+          className="justify-end gap-3 md:justify-start [&_img]:size-7"
+        />
       </header>
       <nav
         aria-label="מקרא השוואה בינלאומית"
@@ -494,11 +467,7 @@ export default function InternationalComparisonChart() {
             )
           })}
       </nav>
-      {exportError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
-          הורדת הנתונים נכשלה. אפשר לנסות שוב באמצעות כפתור ההורדה.
-        </p>
-      )}
+
       <QueryContent
         isPending={query.isPending}
         isError={query.isError}

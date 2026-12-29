@@ -16,7 +16,7 @@ export default function ContactPage() {
           יצירת קשר
         </h1>
         <div className="mt-3 mr-0 h-1 w-[46px] bg-[#276E4E] md:mt-[18px]" />
-        <div className="mt-5 rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] p-5 md:mt-[30px] md:rounded-[40px] md:p-10">
+        <div className="mt-5 rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] p-5 md:mt-[30px] md:p-10">
           <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
             <div className="min-w-0">
               <h2 className="text-2xl leading-[110%] font-extrabold text-[#484C56] md:text-[34px]">

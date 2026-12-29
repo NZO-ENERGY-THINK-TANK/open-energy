@@ -107,7 +107,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="w-full max-w-[516px] min-w-0 rounded-[20px] border border-[#E9C863] bg-white p-5 sm:p-10">
+    <div className="w-full max-w-[516px] min-w-0 rounded-2xl border border-[#E9C863] bg-white p-5 sm:p-10">
       {isSubmitted ? (
         <div className="relative flex min-h-[200px] flex-col items-center justify-center gap-5 text-center md:min-h-[450px] md:gap-10">
           <button

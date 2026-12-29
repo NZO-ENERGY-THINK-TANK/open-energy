@@ -17,7 +17,7 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="min-h-[500px] overflow-hidden rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] md:rounded-[40px]"
+      className="min-h-[500px] overflow-hidden rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6]"
     >
       <div className="relative z-10 flex min-h-[500px] flex-col-reverse md:grid md:grid-cols-2">
         <div className="max-w-2xl p-6 text-right md:p-[60px] md:pb-[30px]">

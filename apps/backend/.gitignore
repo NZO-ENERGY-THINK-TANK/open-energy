@@ -1,4 +1,4 @@
-data_files/*
+/data_files/*
 
 # it seems like there is no auto download for these:
 !/data_files/diagram_sheet_1.csv

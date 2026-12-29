@@ -4,7 +4,7 @@ export default function IsraelForecastSection() {
   return (
     <section
       aria-labelledby="israel-forecast-heading"
-      className="space-y-8 rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] px-6 py-6 md:space-y-[52px] md:rounded-[40px] md:px-[60px] md:py-[50px]"
+      className="space-y-8 rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] px-6 py-6 md:space-y-[52px] md:px-[60px] md:py-[50px]"
     >
       <div>
         <h2
@@ -20,7 +20,7 @@ export default function IsraelForecastSection() {
           לראות יעדים אלו לעומת שיעור המתחדשות בפועל
         </p>
       </div>
-      <div className="min-w-0 space-y-[30px] rounded-[20px] border border-[#E9C863] bg-white px-5 py-10 md:rounded-[40px]">
+      <div className="min-w-0 space-y-[30px] rounded-2xl border border-[#E9C863] bg-white px-5 py-10">
         <IsraelForecastChart />
       </div>
     </section>

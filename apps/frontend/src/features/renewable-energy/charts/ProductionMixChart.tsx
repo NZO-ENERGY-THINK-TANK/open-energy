@@ -134,7 +134,7 @@ export function ProductionMixPlot({
                 active && payload?.length ? (
                   <div
                     dir="rtl"
-                    className="min-w-[140px] rounded-lg border border-[#DEDEDE] bg-white p-4 text-sm shadow-xl"
+                    className="min-w-[140px] rounded-2xl border border-[#DEDEDE] bg-white p-4 text-sm shadow-xl"
                   >
                     <p className="mb-2 text-xs text-gray-500">{label}</p>
                     <p className="mb-3 border-b border-[#707585] font-medium">

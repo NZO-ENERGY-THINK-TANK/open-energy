@@ -28,7 +28,7 @@ function copyText(endpoint: ApiEndpoint) {
 
 const origin = configuredOrigin(import.meta.env.VITE_UPSTREAM_ORIGIN)
 const panelClass =
-  'min-w-0 rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 py-5 md:rounded-[40px] md:px-[60px] md:py-[50px]'
+  'min-w-0 rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 py-5  md:px-[60px] md:py-[50px]'
 const headingClass = 'text-2xl font-extrabold text-[#276E4E] md:text-[34px]'
 
 export default function ApiPage() {

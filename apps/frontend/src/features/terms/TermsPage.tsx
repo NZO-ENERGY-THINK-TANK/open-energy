@@ -109,7 +109,7 @@ export default function TermsPage() {
           תקנון ותנאי שימוש לאתר הדאטה של NZO
         </h1>
         <div className="my-3 me-auto h-1 w-[92px] bg-[#276E4E] md:my-5" />
-        <div className="rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 py-10 md:rounded-[40px] md:px-[60px] md:py-[50px]">
+        <div className="rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 py-10 md:px-[60px] md:py-[50px]">
           <div className="text-right">
             <P>ברוכים הבאים לאתר הדאטה של NZO (להלן: &quot;האתר&quot;).</P>
             <P>
