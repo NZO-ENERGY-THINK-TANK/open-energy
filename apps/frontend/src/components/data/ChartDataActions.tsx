@@ -5,6 +5,8 @@ import apiIcon from '@/assets/icons/api.svg'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
+const MOBILE_BUTTON_SIZE = 'max-md:size-7'
+
 export default function ChartDataActions({
   title,
   apiHash,
@@ -41,7 +43,15 @@ export default function ChartDataActions({
   }
 
   const apiLink = (
-    <Button asChild variant="ghost" size="icon">
+    <Button
+      asChild
+      variant="ghost"
+      size="icon"
+      className={cn(
+        'border border-[#6b7a69] opacity-60 max-md:[&_img]:size-5',
+        MOBILE_BUTTON_SIZE,
+      )}
+    >
       <Link to="/api-docs" hash={apiHash} aria-label={`תיעוד API: ${title}`}>
         <img src={apiIcon} width={32} height={32} alt="" />
       </Link>
@@ -52,7 +62,10 @@ export default function ChartDataActions({
       type="button"
       variant="ghost"
       size="icon"
-      className="opacity-60"
+      className={cn(
+        'border border-[#6b7a69] opacity-60 max-md:[&_svg]:size-4',
+        MOBILE_BUTTON_SIZE,
+      )}
       disabled={exportDisabled || exporting}
       onClick={() => void download()}
       aria-label={
