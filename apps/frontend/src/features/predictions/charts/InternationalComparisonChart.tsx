@@ -7,16 +7,7 @@ import {
 } from '../api'
 import type { InternationalRegion } from '../types'
 import { Info } from 'lucide-react'
-import {
-  Bar,
-  BarChart,
-  LabelList,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
-import type { LabelProps } from 'recharts'
+
 import { Button } from '@/components/ui/button'
 import {
   Popover,
@@ -24,26 +15,33 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 
+const years = [2024, 2030, 2050] as const
 const series = [
   {
     key: 'solarPct',
+    year: 2024,
     color: '#f6cf65',
     label: 'שיעור אנרגיה סולארית בשנת 2024',
   },
-  { key: 'renewableRemainderPct', color: '#92c854', label: 'כיום' },
-  { key: 'target2030Pct', color: '#bdcb5d', label: 'יעדים ל-2030' },
-  { key: 'target2050Pct', color: '#8abce4', label: 'יעדים ל-2050' },
+  { key: 'renewableRemainderPct', year: 2024, color: '#92c854', label: 'כיום' },
+  {
+    key: 'target2030Pct',
+    year: 2030,
+    color: '#bdcb5d',
+    label: 'יעדי אנרגיה מתחדשת ל-2030',
+  },
+  {
+    key: 'target2050Pct',
+    year: 2050,
+    color: '#8abce4',
+    label: 'יעדי אנרגיה מתחדשת ל-2050',
+  },
 ] as const
 const title = 'השוואה בין לאומית של יעדי מתחדשות וייצור אנרגיה סולארית'
 type SeriesKey = (typeof series)[number]['key']
 type ComparisonRow = Record<SeriesKey, number | null> & {
   country: string
   cumulative: Record<SeriesKey, number | null>
-}
-type LabelGeometry = LabelProps & {
-  index?: number
-  width?: number | string
-  height?: number | string
 }
 
 function toPercent(
@@ -104,210 +102,118 @@ function formatPercent(value: number) {
   return `${rounded}%`
 }
 
-function CumulativeLabel({
-  rows,
-  seriesKey,
-  ...props
-}: LabelGeometry & { rows: ComparisonRow[]; seriesKey: SeriesKey }) {
-  const row = props.index === undefined ? undefined : rows[props.index]
-  const box =
-    props.viewBox && 'width' in props.viewBox ? props.viewBox : undefined
-  const width = Number(props.width ?? box?.width ?? 0)
-  const height = Number(props.height ?? box?.height ?? 0)
-  const value = Number(props.value)
-  const cumulative = row?.cumulative[seriesKey]
-  if (
-    !row ||
-    value < 1 ||
-    !Number.isFinite(value) ||
-    width < 16 ||
-    cumulative == null
-  )
-    return null
-  return (
-    <text
-      x={Number(props.x ?? box?.x ?? 0) + width - 6}
-      y={Number(props.y ?? box?.y ?? 0) + height / 2}
-      dominantBaseline="middle"
-      textAnchor="end"
-      style={{
-        fill: '#fff',
-        fontSize: 13,
-        fontWeight: 600,
-        textShadow:
-          seriesKey === 'solarPct'
-            ? '0 1px 3px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.4)'
-            : '0 1px 2px rgba(0,0,0,0.55)',
-      }}
-    >
-      {formatPercent(cumulative)}
-    </text>
-  )
-}
-
-function CountryLabel(props: LabelGeometry) {
-  const box =
-    props.viewBox && 'width' in props.viewBox ? props.viewBox : undefined
-  return (
-    <text
-      x={
-        Number(props.x ?? box?.x ?? 0) + Number(props.width ?? box?.width ?? 0)
-      }
-      y={Number(props.y ?? box?.y ?? 0) - 14}
-      dominantBaseline="hanging"
-      textAnchor="end"
-      style={{ direction: 'ltr' }}
-      fill="#484C56"
-      fontSize={14}
-    >
-      {props.value}
-    </text>
-  )
-}
-
-function ComparisonTooltip({
-  active,
-  payload,
-  include2050,
-}: {
-  active?: boolean
-  payload?: ReadonlyArray<{ payload?: ComparisonRow }>
-  include2050: boolean
-}) {
-  const row = payload?.[0]?.payload
-  if (!active || !row) return null
-  const visible = series.filter((item) => (row[item.key] ?? 0) > 0)
-  if (!visible.length) return null
-  return (
-    <div
-      dir="rtl"
-      className="max-w-[min(90vw,280px)] rounded-lg border border-gray-200 bg-white p-3 text-sm shadow-lg"
-    >
-      <p className="mb-2 border-b border-gray-100 pb-1.5 font-semibold text-[#484C56]">
-        {row.country}
-      </p>
-      <ul className="space-y-1.5">
-        {visible.map((item) => (
-          <li
-            key={item.key}
-            className="flex items-center justify-between gap-3"
-          >
-            <span className="flex min-w-0 items-center gap-2 text-[#59687D]">
-              <span
-                className="size-2 shrink-0 rounded-full"
-                style={{ backgroundColor: item.color }}
-              />
-              {item.label}
-            </span>
-            <span className="shrink-0 font-medium text-[#484C56]">
-              {(row.cumulative[item.key] ?? 0).toFixed(1)}%
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 border-t border-gray-100 pt-2 text-xs text-[#59687D]">
-        {[
-          row.cumulative.target2030Pct != null
-            ? `מצטבר עד יעד 2030: ${formatPercent(row.cumulative.target2030Pct)}`
-            : null,
-          include2050 && row.cumulative.target2050Pct != null
-            ? `מצטבר עד יעד 2050: ${formatPercent(row.cumulative.target2050Pct)}`
-            : null,
-        ]
-          .filter(Boolean)
-          .join(' · ')}
-      </p>
-    </div>
-  )
-}
-
 function InternationalComparisonPlot({
   rows,
   keys,
   hovered,
-  include2050,
 }: {
   rows: ComparisonRow[]
   keys: SeriesKey[]
   hovered: SeriesKey | null
-  include2050: boolean
 }) {
-  const maximum =
-    Math.ceil(
-      Math.max(
-        100,
-        ...rows.map((row) =>
-          series.reduce((sum, item) => sum + (row[item.key] ?? 0), 0),
-        ),
-      ) / 10,
-    ) * 10
-  const ticks = [...new Set([0, Math.round(maximum / 2), maximum])]
+  const maximum = Math.max(
+    100,
+    ...rows.flatMap((row) => series.map(({ key }) => row.cumulative[key] ?? 0)),
+  )
+  const scale = (value: number) => `${(value / maximum) * 100}%`
+  const highlighted = hovered && keys.includes(hovered) ? hovered : null
+
   return (
-    <div dir="ltr" className="h-[320px] min-w-0 md:h-[500px]">
-      <ResponsiveContainer width="70%" height="100%">
-        <BarChart
-          data={rows}
-          layout="vertical"
-          margin={{ top: 32, right: 20, left: 8, bottom: 32 }}
-        >
-          <XAxis
-            type="number"
-            domain={[0, maximum]}
-            ticks={ticks}
-            axisLine={{ stroke: '#D6D6D6' }}
-            tickLine={false}
-            tick={{ fill: '#59687D', fontSize: 12 }}
-            tickFormatter={(value) => `${value}%`}
-          />
-          <YAxis
-            type="category"
-            dataKey="country"
-            width={0}
-            interval={0}
-            axisLine={false}
-            tickLine={false}
-            tick={false}
-          />
-          <Tooltip
-            cursor={{ fill: 'rgba(89,104,125,0.07)' }}
-            content={<ComparisonTooltip include2050={include2050} />}
-          />
-          {keys.map((key, index) => {
-            const item = series.find((item) => item.key === key)!
-            return (
-              <Bar
-                key={key}
-                dataKey={key}
-                name={item.label}
-                stackId="a"
-                fill={item.color}
-                stroke="#fff"
-                strokeWidth={1}
-                barSize={30}
-                radius={0}
-                opacity={
-                  !hovered || !keys.includes(hovered) || hovered === key
-                    ? 1
-                    : 0.35
-                }
-              >
-                {index === keys.length - 1 && (
-                  <LabelList
-                    dataKey="country"
-                    content={(props) => <CountryLabel {...props} />}
-                  />
-                )}
-                <LabelList
-                  dataKey={key}
-                  content={(props) => (
-                    <CumulativeLabel {...props} rows={rows} seriesKey={key} />
-                  )}
-                />
-              </Bar>
-            )
-          })}
-        </BarChart>
-      </ResponsiveContainer>
+    <div dir="ltr" className="overflow-x-auto">
+      <table className="w-full min-w-[320px] table-fixed text-sm text-[#484C56]">
+        <caption className="sr-only">{title}</caption>
+        <thead>
+          <tr className="border-b border-[#D6D6D6]">
+            <th scope="col" className="w-1/4 p-2 text-right" lang="he">
+              מדינה
+            </th>
+            {years.map((year) => (
+              <th key={year} scope="col" className="p-2">
+                {year}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.country} className="border-b border-gray-100">
+              <th scope="row" dir="auto" className="p-2 text-right font-medium">
+                {row.country}
+              </th>
+              {years.map((year) => {
+                const items = series.filter(
+                  ({ year: seriesYear, key }) =>
+                    seriesYear === year &&
+                    keys.includes(key) &&
+                    row.cumulative[key] != null,
+                )
+                return (
+                  <td key={year} className="p-2 md:px-4">
+                    <div className="flex h-4 items-center" aria-hidden="true">
+                      {items.map(({ key, color }) => {
+                        const value = row[key]
+                        if (value == null || value <= 0) return null
+                        const isActual = year === 2024
+                        return (
+                          <span
+                            key={key}
+                            className={
+                              isActual ? 'h-full' : 'border-t-4 border-dotted'
+                            }
+                            style={{
+                              marginLeft: isActual
+                                ? undefined
+                                : scale((row.cumulative[key] ?? 0) - value),
+                              width: scale(value),
+                              backgroundColor: isActual ? color : undefined,
+                              borderColor: color,
+                              opacity:
+                                highlighted && highlighted !== key ? 0.35 : 1,
+                            }}
+                          />
+                        )
+                      })}
+                    </div>
+                    <div className="flex flex-wrap gap-x-2 text-xs tabular-nums">
+                      {items.map(({ key, label, color }) => {
+                        const value = row.cumulative[key]
+                        if (value == null) return null
+                        const description =
+                          key === 'renewableRemainderPct'
+                            ? 'שיעור אנרגיה מתחדשת בשנת 2024'
+                            : label
+                        return (
+                          <span
+                            key={key}
+                            title={description}
+                            className="inline-flex items-center gap-1"
+                          >
+                            {year === 2024 && (
+                              <span
+                                aria-hidden="true"
+                                className="size-2"
+                                style={{ backgroundColor: color }}
+                              />
+                            )}
+                            <span className="sr-only">{description}: </span>
+                            {formatPercent(value)}
+                          </span>
+                        )
+                      })}
+                      {items.length === 0 && (
+                        <span>
+                          <span className="sr-only">אין נתונים להצגה</span>
+                          <span aria-hidden="true">—</span>
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
@@ -427,7 +333,8 @@ export default function InternationalComparisonChart() {
                   onMouseLeave={() => setHovered(null)}
                 >
                   <span
-                    className="size-2.5 rounded-full"
+                    aria-hidden="true"
+                    className="h-2.5 w-5 shrink-0"
                     style={{ backgroundColor: item.color }}
                   />
                   {item.label}
@@ -459,8 +366,17 @@ export default function InternationalComparisonChart() {
                 onBlur={() => setHovered(null)}
               >
                 <span
-                  className="size-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: item.color }}
+                  aria-hidden="true"
+                  className={
+                    item.year === 2024
+                      ? 'h-2.5 w-5 shrink-0'
+                      : 'w-5 shrink-0 border-t-4 border-dotted'
+                  }
+                  style={{
+                    backgroundColor:
+                      item.year === 2024 ? item.color : undefined,
+                    borderColor: item.color,
+                  }}
                 />
                 {item.label}
               </button>
@@ -479,7 +395,6 @@ export default function InternationalComparisonChart() {
             rows={rows}
             keys={keys}
             hovered={hovered}
-            include2050={include2050}
           />
         ) : (
           !query.isError && (
@@ -493,7 +408,7 @@ export default function InternationalComparisonChart() {
         )}
         {includeSolar &&
           (query.data?.regions_without_solar_data?.length ?? 0) > 0 && (
-            <aside className="mt-4 rounded-[10px] border border-dashed border-[#BDBDBD] bg-[#F8F8F8] p-3 text-sm text-[#484C56] md:absolute md:start-[100px] md:bottom-[30px] md:w-[280px] md:-translate-y-full">
+            <aside className="mt-4 rounded-[10px] border border-dashed border-[#BDBDBD] bg-[#F8F8F8] p-3 text-sm text-[#484C56] md:w-[280px]">
               <h4 className="mb-1 font-bold">
                 * נתוני אנרגיה סולארית חסרים עבור:
               </h4>
