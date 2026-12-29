@@ -1,9 +1,8 @@
 import { useId, useState, type ReactNode } from 'react'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import { Link } from '@tanstack/react-router'
-import { ChevronDown, Info, Loader2 } from 'lucide-react'
-import apiIcon from '@/assets/icons/api.png'
-import downloadIcon from '@/assets/icons/download.png'
+import { ChevronDown, Download, Info, Loader2 } from 'lucide-react'
+import apiIcon from '@/assets/icons/api.svg'
 import {
   Popover,
   PopoverContent,
@@ -119,7 +118,7 @@ export function ChartCard({
             {exporting ? (
               <Loader2 size={32} className="animate-spin" />
             ) : (
-              <img src={downloadIcon} width={32} height={32} alt="" />
+              <Download size={20} aria-hidden="true" />
             )}
           </button>
         </div>

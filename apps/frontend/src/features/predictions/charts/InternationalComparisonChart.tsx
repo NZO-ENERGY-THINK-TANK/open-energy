@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
-import apiIcon from '@/assets/icons/api.png'
-import downloadIcon from '@/assets/icons/download.png'
+import apiIcon from '@/assets/icons/api.svg'
 import QueryContent from '@/components/data/QueryContent'
 import {
   exportInternationalComparison,
@@ -8,7 +7,7 @@ import {
 } from '../api'
 import type { InternationalRegion } from '../types'
 import { Link } from '@tanstack/react-router'
-import { Info } from 'lucide-react'
+import { Download, Info } from 'lucide-react'
 import {
   Bar,
   BarChart,
@@ -425,7 +424,7 @@ export default function InternationalComparisonChart() {
             aria-label={exporting ? 'מוריד נתונים' : `ייצוא לאקסל: ${title}`}
             className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-50"
           >
-            <img src={downloadIcon} width={28} height={28} alt="" />
+            <Download size={20} aria-hidden="true" />
           </button>
           <Link
             to="/api-docs"

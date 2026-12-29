@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Download, Info, Loader2 } from 'lucide-react'
-import apiIcon from '@/assets/icons/api.png'
+import apiIcon from '@/assets/icons/api.svg'
 import { Button } from '@/components/ui/button'
 import {
   Popover,

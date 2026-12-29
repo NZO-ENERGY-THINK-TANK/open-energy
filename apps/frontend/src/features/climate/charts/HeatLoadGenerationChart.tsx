@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import dayjs from 'dayjs'
-import { Info, Loader2 } from 'lucide-react'
+import { Download, Info, Loader2 } from 'lucide-react'
 import {
   CartesianGrid,
   Line,
@@ -12,8 +12,8 @@ import {
   YAxis,
 } from 'recharts'
 import type { TooltipContentProps } from 'recharts'
-import apiIcon from '@/assets/icons/api.png'
-import downloadIcon from '@/assets/icons/download.png'
+import apiIcon from '@/assets/icons/api.svg'
+
 import { Button } from '@/components/ui/button'
 import QueryContent from '@/components/data/QueryContent'
 import ClimateDateRangeFilter from '../ClimateDateRangeFilter'
@@ -292,7 +292,7 @@ export default function HeatLoadGenerationChart() {
             {isExporting ? (
               <Loader2 className="animate-spin" aria-hidden="true" />
             ) : (
-              <img src={downloadIcon} alt="" width={32} height={32} />
+              <Download size={20} aria-hidden="true" />
             )}
           </Button>
         </div>

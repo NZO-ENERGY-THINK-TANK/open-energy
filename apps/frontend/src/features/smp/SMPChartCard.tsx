@@ -1,10 +1,9 @@
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Info, Loader2 } from 'lucide-react'
+import { Download, Info, Loader2 } from 'lucide-react'
 import * as Tooltip from '@radix-ui/react-tooltip'
-import apiIcon from '@/assets/icons/api.png'
-import downloadIcon from '@/assets/icons/download.png'
+import apiIcon from '@/assets/icons/api.svg'
 
 export default function SMPChartCard({
   title,
@@ -94,7 +93,7 @@ export default function SMPChartCard({
             {isExporting ? (
               <Loader2 className="size-8 animate-spin" />
             ) : (
-              <img src={downloadIcon} alt="Download" className="size-8" />
+              <Download size={20} aria-hidden="true" />
             )}
           </button>
         </div>
