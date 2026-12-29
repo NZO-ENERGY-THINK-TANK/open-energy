@@ -8,7 +8,7 @@ import { PotentialChart, UtilizationChart } from './charts/MunicipalSolar'
 import type { SolarProfile } from './types'
 
 const panel =
-  'min-w-0 rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] px-3 py-6 md:rounded-[40px] md:p-10 xl:p-[60px]'
+  'min-w-0 rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] px-3 py-6  md:p-10 xl:p-[60px]'
 const grid = 'grid min-w-0 gap-6 lg:grid-cols-2 lg:gap-10'
 
 function SimilarMunicipalities({ peers }: { peers: SolarProfile[] }) {

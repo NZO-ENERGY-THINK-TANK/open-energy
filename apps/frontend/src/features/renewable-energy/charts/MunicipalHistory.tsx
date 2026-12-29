@@ -15,7 +15,6 @@ import {
 import { exportMunicipalRows, municipalApiHash } from '../municipalExport'
 import type { Municipality } from '../types'
 import { ChartCard, EmptyChart, Legend, ModeSwitch } from './ChartControls'
-import { useChartLegend } from './useChartLegend'
 
 const options = [
   { value: 'count', label: 'מספר מתקנים' },
@@ -33,12 +32,13 @@ export default function MunicipalHistory({
 }) {
   const mobile = Grid.useBreakpoint().md === false
   const [mode, setMode] = useState('count')
-  const legend = useChartLegend()
+  const [hovered, setHovered] = useState<string | null>(null)
   const count = mode === 'count'
   const labels = mobile
     ? [{ value: 'count', label: 'כמות התקנות' }, options[1]]
     : options
   const metric = count ? labels[0].label : `${options[1].label} (MW)`
+  const averageExplanation = `בכל שנה מחלקים את ${count ? 'מספר המתקנים החדשים שחוברו לרשת' : 'סך ההספק של המתקנים החדשים שחוברו לרשת (MW)'} במספר הרשויות שבמאגר נתוני החיבורים, כולל רשויות שלא היו בהן חיבורים חדשים באותה שנה.`
   const toggle = (
     <ModeSwitch
       value={mode}
@@ -62,6 +62,7 @@ export default function MunicipalHistory({
       label: 'ממוצע ארצי',
       color: grey,
       marker: mobile ? ('line' as const) : undefined,
+      explanation: averageExplanation,
     },
   ]
   const rows = (municipality.history ?? []).map((point) => ({
@@ -85,10 +86,7 @@ export default function MunicipalHistory({
         exportFormat="CSV"
         apiHash={municipalApiHash}
         notes={
-          <p>
-            הנתונים מציגים חיבורים חדשים בכל שנה. הממוצע הארצי מחושב לכלל
-            הרשויות שבנתוני החיבורים, כולל רשויות ללא חיבורים חדשים באותה שנה.
-          </p>
+          <p>הנתונים מציגים חיבורים חדשים בכל שנה. {averageExplanation}</p>
         }
         actionsOnly={mobile}
         filters={toggle}
@@ -175,8 +173,7 @@ export default function MunicipalHistory({
                       fill={green}
                       maxBarSize={mobile ? 10 : 36}
                       radius={mobile ? [3, 3, 0, 0] : 0}
-                      hide={legend.hidden.includes('local')}
-                      opacity={legend.hovered === 'national' ? 0.3 : 1}
+                      opacity={hovered === 'national' ? 0.3 : 1}
                     >
                       {rows.map(({ year }) => (
                         <Cell
@@ -225,14 +222,19 @@ export default function MunicipalHistory({
                               strokeWidth: 1,
                             }
                       }
-                      hide={legend.hidden.includes('national')}
-                      opacity={legend.hovered === 'local' ? 0.3 : 1}
+
+                      opacity={hovered === 'local' ? 0.3 : 1}
                     />
                   </ComposedChart>
                 </ResponsiveContainer>
               </div>
             </div>
-            <Legend stacked={mobile} series={series} {...legend} />
+            <Legend
+              stacked={mobile}
+              series={series}
+              hovered={hovered}
+              onHover={setHovered}
+            />
             {partial && (
               <p className="mt-3 text-xs text-slate-600 md:text-sm">
                 נתוני שנת {lastYear} (בירוק בהיר) חלקיים וכוללים חיבורים עד{' '}

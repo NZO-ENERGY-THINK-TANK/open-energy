@@ -53,7 +53,7 @@ export default function RenewableEnergyHero({
   return (
     <section
       aria-labelledby={`${id}-heading`}
-      className="min-h-[500px] overflow-hidden rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] md:rounded-[40px]"
+      className="min-h-[500px] overflow-hidden rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6]"
     >
       <div className="relative z-10 flex min-h-[500px] flex-col-reverse md:flex-row">
         <div

@@ -5,7 +5,7 @@ export default function ElectricitySectorSection() {
     <section
       id="electricity-sector"
       aria-labelledby="electricity-heading"
-      className="scroll-mt-24 space-y-8 rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] p-5 md:scroll-mt-36 md:rounded-[40px] md:px-[60px] md:py-[50px]"
+      className="scroll-mt-24 space-y-8 rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] p-5 md:scroll-mt-36 md:px-[60px] md:py-[50px]"
     >
       <div>
         <h2

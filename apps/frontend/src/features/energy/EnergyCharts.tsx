@@ -63,7 +63,7 @@ export function EnergyMix({
                 return active && slice ? (
                   <div
                     dir="rtl"
-                    className="rounded-lg border bg-white p-3 text-sm shadow-xl"
+                    className="rounded-2xl border bg-white p-3 text-sm shadow-xl"
                   >
                     <p>
                       {slice.label} | {number.format(slice.percent)}%

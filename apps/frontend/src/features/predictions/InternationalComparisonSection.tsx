@@ -4,7 +4,7 @@ export default function InternationalComparisonSection() {
   return (
     <section
       aria-labelledby="international-comparison-heading"
-      className="space-y-8 rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] px-6 py-6 md:space-y-[52px] md:rounded-[40px] md:px-[60px] md:py-[50px]"
+      className="space-y-8 rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] px-6 py-6 md:space-y-[52px] md:px-[60px] md:py-[50px]"
     >
       <div>
         <h2
@@ -20,7 +20,7 @@ export default function InternationalComparisonSection() {
           תהליך המעבר למשק דל פחמן
         </p>
       </div>
-      <div className="relative min-w-0 space-y-[30px] rounded-[20px] border border-[#E9C863] bg-white px-5 py-10 md:rounded-[40px]">
+      <div className="relative min-w-0 space-y-[30px] rounded-2xl border border-[#E9C863] bg-white px-5 py-10">
         <InternationalComparisonChart />
       </div>
     </section>

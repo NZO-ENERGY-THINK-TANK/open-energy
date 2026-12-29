@@ -1,10 +1,8 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import type { ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
-import { Info, Loader2 } from 'lucide-react'
+import { Info } from 'lucide-react'
 import * as Tooltip from '@radix-ui/react-tooltip'
-import apiIcon from '@/assets/icons/api.png'
-import downloadIcon from '@/assets/icons/download.png'
+import ChartDataActions from '@/components/data/ChartDataActions'
 
 export default function SMPChartCard({
   title,
@@ -22,21 +20,6 @@ export default function SMPChartCard({
   children: ReactNode
 }) {
   const headingId = useId()
-  const [isExporting, setIsExporting] = useState(false)
-  const [exportError, setExportError] = useState(false)
-
-  const download = async () => {
-    if (isExporting) return
-    setIsExporting(true)
-    setExportError(false)
-    try {
-      await onExport()
-    } catch {
-      setExportError(true)
-    } finally {
-      setIsExporting(false)
-    }
-  }
 
   return (
     <section
@@ -75,35 +58,13 @@ export default function SMPChartCard({
             </Tooltip.Root>
           </Tooltip.Provider>
         </div>
-        <div className="flex shrink-0 items-start gap-2 md:gap-4">
-          <Link
-            to="/api-docs"
-            hash={apiHash}
-            aria-label={`תיעוד API: ${title}`}
-            className="hover:opacity-80"
-          >
-            <img src={apiIcon} alt="API" className="size-8" />
-          </Link>
-          <button
-            type="button"
-            disabled={exportDisabled || isExporting}
-            onClick={() => void download()}
-            aria-label={isExporting ? 'מוריד נתונים' : `הורדת Excel: ${title}`}
-            className="cursor-pointer hover:opacity-80 disabled:opacity-50"
-          >
-            {isExporting ? (
-              <Loader2 className="size-8 animate-spin" />
-            ) : (
-              <img src={downloadIcon} alt="Download" className="size-8" />
-            )}
-          </button>
-        </div>
+        <ChartDataActions
+          title={title}
+          apiHash={apiHash}
+          onExport={onExport}
+          exportDisabled={exportDisabled}
+        />
       </header>
-      {exportError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
-          הורדת הנתונים נכשלה. אפשר לנסות שוב באמצעות כפתור ההורדה.
-        </p>
-      )}
       {children}
     </section>
   )

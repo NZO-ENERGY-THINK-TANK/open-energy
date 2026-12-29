@@ -16,7 +16,7 @@ export default function AdditionalDataSection() {
   return (
     <section
       aria-labelledby={`${id}-heading`}
-      className="space-y-[30px] rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 pb-5 md:rounded-[40px] md:px-[60px]"
+      className="space-y-[30px] rounded-2xl border border-[#DEDEDE]/70 bg-[#FDFBF6] px-5 pb-5 md:px-[60px]"
     >
       <div className="my-[30px] flex flex-col gap-2">
         <h2

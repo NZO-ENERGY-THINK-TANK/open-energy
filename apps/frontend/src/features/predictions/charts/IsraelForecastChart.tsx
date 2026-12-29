@@ -1,10 +1,8 @@
 import { useMemo, useState } from 'react'
-import apiIcon from '@/assets/icons/api.png'
-import downloadIcon from '@/assets/icons/download.png'
+import ChartDataActions from '@/components/data/ChartDataActions'
 import QueryContent from '@/components/data/QueryContent'
 import { exportIsraelForecast, useIsraelForecast } from '../api'
 import type { IsraelForecastPoint } from '../types'
-import { Link } from '@tanstack/react-router'
 import { Info } from 'lucide-react'
 import {
   Bar,
@@ -198,20 +196,6 @@ export default function IsraelForecastChart() {
     () => buildForecastRows(query.data?.data ?? []),
     [query.data?.data],
   )
-  const [exporting, setExporting] = useState(false)
-  const [exportError, setExportError] = useState(false)
-  async function download() {
-    if (exporting) return
-    setExporting(true)
-    setExportError(false)
-    try {
-      await exportIsraelForecast()
-    } catch {
-      setExportError(true)
-    } finally {
-      setExporting(false)
-    }
-  }
 
   return (
     <div className="w-full">
@@ -259,27 +243,11 @@ export default function IsraelForecastChart() {
             </PopoverContent>
           </Popover>
         </div>
-        <div className="flex items-center gap-2 md:gap-4">
-          <Link
-            to="/api-docs"
-            hash="renewables-delivery-4-renewable-forecast-israel"
-            aria-label="תיעוד API: יעדים מול ייצור בפועל"
-            className="rounded focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            <img src={apiIcon} width={32} height={32} alt="" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => void download()}
-            disabled={exporting}
-            aria-label={
-              exporting ? 'מוריד נתונים' : 'ייצוא לאקסל: יעדים מול ייצור בפועל'
-            }
-            className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-50"
-          >
-            <img src={downloadIcon} width={32} height={32} alt="" />
-          </button>
-        </div>
+        <ChartDataActions
+          title="יעדים מול ייצור בפועל"
+          apiHash="renewables-delivery-4-renewable-forecast-israel"
+          onExport={exportIsraelForecast}
+        />
       </header>
       <nav
         aria-label="מקרא יעדים בישראל"
@@ -319,11 +287,7 @@ export default function IsraelForecastChart() {
           </button>
         ))}
       </nav>
-      {exportError && (
-        <p role="alert" className="mb-3 text-sm text-destructive">
-          הורדת הנתונים נכשלה. אפשר לנסות שוב באמצעות כפתור ההורדה.
-        </p>
-      )}
+
       <QueryContent
         isPending={query.isPending}
         isError={query.isError}

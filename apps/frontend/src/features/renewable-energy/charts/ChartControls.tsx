@@ -1,8 +1,7 @@
-import { useId, useState, type ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
-import { ChevronDown, Info, Loader2 } from 'lucide-react'
-import apiIcon from '@/assets/icons/api.png'
-import downloadIcon from '@/assets/icons/download.png'
+import { useId, type ReactNode } from 'react'
+import * as Tooltip from '@radix-ui/react-tooltip'
+import { ChevronDown, Info } from 'lucide-react'
+import ChartDataActions from '@/components/data/ChartDataActions'
 import {
   Popover,
   PopoverContent,
@@ -31,26 +30,11 @@ export function ChartCard({
   children: ReactNode
 }) {
   const id = useId()
-  const [exporting, setExporting] = useState(false)
-  const [exportError, setExportError] = useState(false)
-
-  async function download() {
-    if (exporting) return
-    setExporting(true)
-    setExportError(false)
-    try {
-      await onExport()
-    } catch {
-      setExportError(true)
-    } finally {
-      setExporting(false)
-    }
-  }
 
   return (
     <section
       aria-labelledby={id}
-      className={`min-w-0 rounded-[20px] border border-[#E9C863] bg-white p-6 md:rounded-[40px] ${actionsOnly ? 'max-md:p-4' : compactMobile ? 'max-md:px-4 max-md:py-7' : ''}`}
+      className={`min-w-0 rounded-2xl border border-[#E9C863] bg-white p-6 ${actionsOnly ? 'max-md:p-4' : compactMobile ? 'max-md:px-4 max-md:py-7' : ''}`}
     >
       <header
         className={`flex items-start justify-between gap-3 md:flex-row ${compactMobile ? 'max-md:gap-1.5' : 'flex-col'}`}
@@ -97,37 +81,14 @@ export function ChartCard({
             {filters}
           </div>
         )}
-        <div
-          className={`flex shrink-0 items-start gap-2 md:gap-4 ${actionsOnly ? 'ms-auto mb-2' : ''} ${compactMobile || actionsOnly ? 'max-md:[&_img]:size-5 max-md:[&_svg]:size-5' : ''}`}
-        >
-          <Link
-            to="/api-docs"
-            hash={apiHash}
-            aria-label={`תיעוד API: ${title}`}
-            className="rounded focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            <img src={apiIcon} width={32} height={32} alt="API" />
-          </Link>
-          <button
-            type="button"
-            disabled={exporting}
-            onClick={() => void download()}
-            aria-label={`הורדת ${exportFormat}: ${title}`}
-            className="rounded focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
-          >
-            {exporting ? (
-              <Loader2 size={32} className="animate-spin" />
-            ) : (
-              <img src={downloadIcon} width={32} height={32} alt="" />
-            )}
-          </button>
-        </div>
+        <ChartDataActions
+          title={title}
+          apiHash={apiHash}
+          onExport={onExport}
+          exportFormat={exportFormat}
+          // className={`md:gap-4 ${actionsOnly ? 'ms-auto mb-2' : ''} ${compactMobile || actionsOnly ? 'max-md:[&_img]:size-5 max-md:[&>a]:size-6 max-md:[&>button]:size-6' : ''}`}
+        />
       </header>
-      {exportError && (
-        <p role="alert" className="my-3 text-sm text-destructive">
-          הורדת הנתונים נכשלה. אפשר לנסות שוב באמצעות כפתור ההורדה.
-        </p>
-      )}
       {children}
     </section>
   )
@@ -343,42 +304,84 @@ export function Legend({
   onHover,
 }: {
   stacked?: boolean
-  series: { key: string; label: string; color: string; marker?: 'line' }[]
-  hidden: string[]
+  series: {
+    key: string
+    label: string
+    color: string
+    marker?: 'line'
+    explanation?: string
+  }[]
+  hidden?: string[]
   hovered: string | null
-  onToggle: (key: string) => void
+  onToggle?: (key: string) => void
   onHover: (key: string | null) => void
 }) {
   return (
     <div
       className={`mt-4 flex ${stacked ? 'flex-col items-start gap-1' : 'flex-row-reverse flex-wrap justify-end gap-4'}`}
     >
-      {series.map((item) => (
-        <button
-          key={item.key}
-          type="button"
-          aria-pressed={!hidden.includes(item.key)}
-          onClick={() => onToggle(item.key)}
-          onMouseEnter={() => onHover(item.key)}
-          onMouseLeave={() => onHover(null)}
-          onFocus={() => onHover(item.key)}
-          onBlur={() => onHover(null)}
-          className={`flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 ${stacked ? 'text-xs font-bold' : 'text-sm'}`}
-          style={{
-            opacity: hidden.includes(item.key)
-              ? 0.4
-              : hovered && hovered !== item.key
-                ? 0.3
-                : 1,
-          }}
-        >
-          <span
-            className={`shrink-0 rounded-full ${item.marker === 'line' ? 'h-0.5 w-2' : 'size-2'}`}
-            style={{ background: item.color }}
-          />
-          {item.label}
-        </button>
-      ))}
+      {series.map((item) => {
+        const isHidden = hidden?.includes(item.key)
+        const entryProps = {
+          onMouseEnter: () => onHover(item.key),
+          onMouseLeave: () => onHover(null),
+          onFocus: () => onHover(item.key),
+          onBlur: () => onHover(null),
+          className: `flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 ${stacked ? 'text-xs font-bold' : 'text-sm'}`,
+          style: {
+            opacity: isHidden ? 0.4 : hovered && hovered !== item.key ? 0.3 : 1,
+          },
+        }
+        const label = (
+          <>
+            <span
+              className={`shrink-0 rounded-full ${item.marker === 'line' ? 'h-0.5 w-2' : 'size-2'}`}
+              style={{ background: item.color }}
+            />
+            {item.label}
+          </>
+        )
+
+        return item.explanation ? (
+          <Tooltip.Provider key={item.key}>
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <span
+                  {...entryProps}
+                  tabIndex={0}
+                  className={`${entryProps.className} cursor-help`}
+                >
+                  {label}
+                </span>
+              </Tooltip.Trigger>
+              <Tooltip.Portal>
+                <Tooltip.Content
+                  dir="rtl"
+                  sideOffset={6}
+                  collisionPadding={10}
+                  className="z-50 max-w-72 rounded-lg border bg-white p-3 text-sm shadow-lg"
+                >
+                  {item.explanation}
+                </Tooltip.Content>
+              </Tooltip.Portal>
+            </Tooltip.Root>
+          </Tooltip.Provider>
+        ) : onToggle ? (
+          <button
+            {...entryProps}
+            key={item.key}
+            type="button"
+            aria-pressed={!isHidden}
+            onClick={() => onToggle(item.key)}
+          >
+            {label}
+          </button>
+        ) : (
+          <span {...entryProps} key={item.key}>
+            {label}
+          </span>
+        )
+      })}
     </div>
   )
 }

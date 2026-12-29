@@ -7,7 +7,7 @@ export default function ClimatePage() {
       <div className="relative container mx-auto w-full px-5 py-5 md:py-[52px]">
         <section
           aria-labelledby="climate-heading"
-          className="space-y-8 rounded-[20px] border border-[#DEDEDE]/70 bg-[#FDFBF6] p-6 md:space-y-[52px] md:rounded-[40px] md:px-[60px] md:py-[50px]"
+          className="space-y-8 border border-[#DEDEDE]/70 bg-[#FDFBF6] p-6 md:space-y-[52px] md:px-[60px] md:py-[50px]"
         >
           <div>
             <h1
