@@ -16,6 +16,8 @@ export function ChartCard({
   exportFormat = 'Excel',
   notes,
   notesClassName,
+  className,
+  contentClassName,
   filters,
   compactMobile = false,
   actionsOnly = false,
@@ -27,6 +29,8 @@ export function ChartCard({
   exportFormat?: 'Excel' | 'CSV'
   notes: ReactNode
   notesClassName?: string
+  className?: string
+  contentClassName?: string
   filters?: ReactNode
   compactMobile?: boolean
   actionsOnly?: boolean
@@ -37,7 +41,10 @@ export function ChartCard({
   return (
     <section
       aria-labelledby={id}
-      className={`min-w-0 rounded-2xl border border-[#E9C863] bg-white p-6 ${actionsOnly ? 'max-md:p-4' : compactMobile ? 'max-md:px-4 max-md:py-7' : ''}`}
+      className={cn(
+        `min-w-0 rounded-2xl border border-[#E9C863] bg-white p-6 ${actionsOnly ? 'max-md:p-4' : compactMobile ? 'max-md:px-4 max-md:py-7' : ''}`,
+        className,
+      )}
     >
       <header
         className={cn(
@@ -98,9 +105,11 @@ export function ChartCard({
           className="max-md:order-first max-md:w-full max-md:flex-row max-md:justify-end"
         />
       </header>
-      {filters}
+      <div className={contentClassName}>
+        {filters}
 
-      {children}
+        {children}
+      </div>
     </section>
   )
 }
