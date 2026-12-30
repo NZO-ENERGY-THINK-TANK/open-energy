@@ -5,6 +5,7 @@ import { ChevronDown, ExternalLink } from 'lucide-react'
 import { Pie, PieChart, ResponsiveContainer } from 'recharts'
 import { exportMunicipalRows, municipalApiHash } from '../municipalExport'
 import type { SolarCategory, SolarProfile } from '../types'
+import SectionHeading from '../SectionHeading'
 import { ChartCard, EmptyChart } from './ChartControls'
 
 const palette = [
@@ -306,11 +307,7 @@ export function UtilizationChart({ profile }: { profile: SolarProfile }) {
       compactMobile
       className={'md:h-fit'}
       contentClassName={'md:flex md:flex-col md:gap-8 md:h-full'}
-      filters={
-        <h4 className="text-xl font-bold text-[#276E4E] md:text-2xl">
-          {profile.name}
-        </h4>
-      }
+      filters={<SectionHeading as="h4">{profile.name}</SectionHeading>}
       {...solarControls(profile, 'utilization')}
     >
       {!active ? (

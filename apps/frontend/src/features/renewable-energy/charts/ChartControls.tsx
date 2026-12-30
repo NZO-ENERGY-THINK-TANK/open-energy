@@ -48,7 +48,7 @@ export function ChartCard({
     >
       <header
         className={cn(
-          'flex flex-col items-center justify-between gap-3 md:flex-row',
+          'mb-2 flex flex-col items-center justify-between gap-3 md:flex-row',
           compactMobile && 'max-md:items-start max-md:gap-1.5',
         )}
       >
@@ -326,9 +326,10 @@ export function Legend({
   stacked?: boolean
   series: {
     key: string
-    label: string
+    label: ReactNode
     color: string
-    marker?: 'line'
+    marker?: 'line' | 'square'
+    static?: boolean
     explanation?: string
   }[]
   hidden?: string[]
@@ -338,7 +339,7 @@ export function Legend({
 }) {
   return (
     <div
-      className={`mt-4 flex ${stacked ? 'flex-col items-start gap-1' : 'flex-row-reverse flex-wrap justify-end gap-4'}`}
+      className={`mt-4 flex ${stacked ? 'flex-col items-start gap-1' : 'flex-row flex-wrap justify-start gap-4'}`}
     >
       {series.map((item) => {
         const isHidden = hidden?.includes(item.key)
@@ -355,12 +356,24 @@ export function Legend({
         const label = (
           <>
             <span
-              className={`shrink-0 rounded-full ${item.marker === 'line' ? 'h-0.5 w-2' : 'size-2'}`}
+              className={cn(
+                'shrink-0',
+                item.marker === 'line' ? 'h-0.5 w-5' : 'size-2',
+                item.marker === 'square' ? 'rounded-sm' : 'rounded-full',
+              )}
               style={{ background: item.color }}
             />
             {item.label}
           </>
         )
+
+        if (item.static) {
+          return (
+            <span key={item.key} className={entryProps.className}>
+              {label}
+            </span>
+          )
+        }
 
         return item.explanation ? (
           <Tooltip.Provider key={item.key}>

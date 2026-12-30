@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import QueryContent from '@/components/data/QueryContent'
 import { useMunicipality } from './api'
 import MunicipalitySearch from './MunicipalitySearch'
+import SectionHeading from './SectionHeading'
 import MunicipalHistory from './charts/MunicipalHistory'
 import { PotentialChart, UtilizationChart } from './charts/MunicipalSolar'
 import type { SolarProfile } from './types'
@@ -19,9 +20,7 @@ function SimilarMunicipalities({ peers }: { peers: SolarProfile[] }) {
     'grid size-10 place-items-center rounded-full border border-[#1E8025] text-[#1E8025] hover:bg-white'
   return (
     <section className={panel} aria-label="רשויות דומות">
-      <h2 className="text-xl font-bold text-[#276E4E] md:text-2xl">
-        נתוני מימוש ברשויות דומות
-      </h2>
+      <SectionHeading as="h2">נתוני מימוש ברשויות דומות</SectionHeading>
       <div className="mt-3 mb-7 flex flex-wrap gap-2">
         {peers.map((peer, i) => (
           <button
