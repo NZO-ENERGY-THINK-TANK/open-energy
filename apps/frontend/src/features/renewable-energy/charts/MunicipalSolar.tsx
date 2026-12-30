@@ -71,7 +71,7 @@ function solarControls(
           'סך הפוטנציאל (MW)': c.potential_mw,
           'חלק מהפוטנציאל (%)': c.share_percent,
           'מימוש (%)': c.utilization_percent,
-          'מימוש ארצי (%)': c.national_utilization_percent,
+          'ממוצע ארצי (%)': c.national_utilization_percent,
         })),
       ),
     notesClassName:
@@ -304,6 +304,8 @@ export function UtilizationChart({ profile }: { profile: SolarProfile }) {
     <ChartCard
       title="מימוש פוטנציאל סולארי"
       compactMobile
+      className={'md:h-fit'}
+      contentClassName={'md:flex md:flex-col md:gap-8 md:h-full'}
       filters={
         <h4 className="text-xl font-bold text-[#276E4E] md:text-2xl">
           {profile.name}
@@ -315,10 +317,6 @@ export function UtilizationChart({ profile }: { profile: SolarProfile }) {
         <EmptyChart />
       ) : (
         <>
-          <div className="mb-5 hidden items-center gap-2 text-sm text-[#59687D] md:flex">
-            <span className="h-0.5 w-5 bg-[#60646B]" />
-            מימוש ארצי
-          </div>
           <div className="overflow-x-auto pb-2 max-md:mt-4 max-md:snap-x">
             <Tooltip.Provider delayDuration={0} disableHoverableContent>
               <div className="flex items-start pt-1 md:min-w-max md:gap-1 md:px-1">
@@ -342,7 +340,7 @@ export function UtilizationChart({ profile }: { profile: SolarProfile }) {
                             if (event.key === 'Escape') setSelected(null)
                           }}
                           onClick={() => setSelected(i)}
-                          className="flex min-w-0 shrink-0 basis-1/8 cursor-pointer snap-start flex-col items-center gap-1 text-[10px] leading-tight text-[#484C56] focus-visible:-outline-offset-2 md:w-[55px] md:flex-1 md:gap-2 md:rounded md:text-xs md:aria-pressed:bg-[#FDFBF6]"
+                          className="flex min-w-0 shrink-0 basis-1/8 cursor-pointer snap-start flex-col items-center gap-1 text-[10px] leading-tight text-[#484C56] focus-visible:-outline-offset-2 md:w-[55px] md:flex-1 md:gap-2 md:rounded md:text-xs md:hover:font-medium md:focus-visible:font-medium"
                         >
                           <span className="flex w-full justify-center max-md:border-b max-md:border-[#59687D]">
                             <span className="relative h-44 w-[54%] max-w-6 rounded-t bg-[#DEDEDE] md:h-56 md:w-6">
@@ -444,7 +442,7 @@ function UtilizationDetails({ active }: { active: SolarCategory }) {
         <div className="flex items-start gap-3">
           <span className="mt-2 h-px w-3.5 bg-[#60646B]" />
           <div>
-            מימוש ארצי
+            ממוצע ארצי
             <strong
               dir="ltr"
               className="mt-1 block text-right text-sm text-[#484C56]"
