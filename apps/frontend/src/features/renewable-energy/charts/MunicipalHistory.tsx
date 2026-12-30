@@ -15,6 +15,7 @@ import {
 import { exportMunicipalRows, municipalApiHash } from '../municipalExport'
 import type { Municipality } from '../types'
 import { ChartCard, EmptyChart, Legend, ModeSwitch } from './ChartControls'
+import SectionHeading from '@/features/renewable-energy/SectionHeading'
 
 const options = [
   { value: 'count', label: 'מספר מתקנים' },
@@ -22,7 +23,7 @@ const options = [
 ]
 const green = '#60A261'
 const partialGreen = '#90BF91'
-const grey = '#707585'
+const black = '#000000'
 const format = new Intl.NumberFormat('he-IL', { maximumFractionDigits: 3 })
 
 export default function MunicipalHistory({
@@ -39,30 +40,18 @@ export default function MunicipalHistory({
     : options
   const metric = count ? labels[0].label : `${options[1].label} (MW)`
   const averageExplanation = `בכל שנה מחלקים את ${count ? 'מספר המתקנים החדשים שחוברו לרשת' : 'סך ההספק של המתקנים החדשים שחוברו לרשת (MW)'} במספר הרשויות שבמאגר נתוני החיבורים, כולל רשויות שלא היו בהן חיבורים חדשים באותה שנה.`
-  const toggle = (
-    <ModeSwitch
-      value={mode}
-      options={labels}
-      onChange={setMode}
-      fullWidth={mobile}
-    />
-  )
   const series = [
-    {
-      key: 'local',
-      label: mobile
-        ? count
-          ? 'כמות ההתקנות שבוצעו באותה שנה'
-          : 'הספק שהותקן באותה שנה (MW)'
-        : municipality.name,
-      color: green,
-    },
     {
       key: 'national',
       label: 'ממוצע ארצי',
-      color: grey,
-      marker: mobile ? ('line' as const) : undefined,
+      color: black,
+      marker: 'line' as const,
       explanation: averageExplanation,
+    },
+    {
+      key: 'local',
+      label: 'כמות ההתקנות שבוצעו באותה שנה',
+      color: green,
     },
   ]
   const rows = (municipality.history ?? []).map((point) => ({
@@ -79,17 +68,17 @@ export default function MunicipalHistory({
     !lastDate.endsWith('-12-31') &&
     rows.some((row) => row.year === lastYear)
 
+  const barWidth = mobile ? 13 : 28
+
   return (
     <div dir="rtl" className="min-w-0">
       <ChartCard
-        title={`חיבורים חדשים לרשת לפי שנה – ${municipality.name}`}
+        title={'חיבורים חדשים לרשת לפי שנה'}
         exportFormat="CSV"
         apiHash={municipalApiHash}
         notes={
           <p>הנתונים מציגים חיבורים חדשים בכל שנה. {averageExplanation}</p>
         }
-        actionsOnly={mobile}
-        filters={toggle}
         onExport={() =>
           exportMunicipalRows(
             `municipal-history-${municipality.id}-${mode}`,
@@ -106,20 +95,18 @@ export default function MunicipalHistory({
           <EmptyChart />
         ) : (
           <>
-            {mobile && (
-              <>
-                {toggle}
-                <p className="mt-3 mb-6 text-xs leading-relaxed text-[#484C56]">
-                  {count
-                    ? 'מספר המתקנים החדשים שחוברו לרשת'
-                    : 'ההספק של המתקנים החדשים שחוברו לרשת'}{' '}
-                  ב{municipality.name}, לפי שנה.
-                </p>
-              </>
-            )}
+            <SectionHeading className="mb-4" as="h4">
+              {municipality.name}
+            </SectionHeading>
+            <ModeSwitch
+              value={mode}
+              options={labels}
+              onChange={setMode}
+              fullWidth={mobile}
+            />
             <div
               dir={mobile ? 'ltr' : 'rtl'}
-              className="overflow-x-auto max-md:-mr-4"
+              className="mt-4 overflow-x-auto max-md:-mr-4"
             >
               <div
                 dir="ltr"
@@ -150,8 +137,9 @@ export default function MunicipalHistory({
                       width={mobile ? 21 : 88}
                       allowDecimals={!count}
                       tickCount={mobile ? 10 : 5}
+                      interval={mobile ? 0 : undefined}
                       tickLine={!mobile}
-                      tick={mobile ? false : { fontSize: 12 }}
+                      tick={{ fontSize: 12, opacity: mobile ? 0 : 1 }}
                       tickFormatter={format.format}
                       label={{
                         value: metric,
@@ -162,17 +150,71 @@ export default function MunicipalHistory({
                     />
                     <Tooltip
                       isAnimationActive={false}
-                      contentStyle={{ direction: 'rtl', textAlign: 'right' }}
-                      formatter={(value) =>
-                        `${format.format(Number(value))} ${count ? 'מתקנים' : 'MW'}`
+                      content={({ active, label, payload }) =>
+                        active && payload?.length ? (
+                          <div
+                            dir="rtl"
+                            role="status"
+                            className="min-w-48 rounded-xl border border-border bg-background px-6 py-2.5 text-right text-base text-[#484C56] shadow-sm"
+                          >
+                            <p className="mb-2">שנת {label}</p>
+                            <ul className="flex flex-col gap-3">
+                              {series.map(({ key, label: name, color }) => {
+                                const value = payload.find(
+                                  (entry) => entry.dataKey === key,
+                                )?.value
+                                if (value == null) return null
+
+                                return (
+                                  <li
+                                    key={key}
+                                    className="flex items-start gap-4"
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className="flex size-5 shrink-0 items-center"
+                                    >
+                                      {key === 'local' ? (
+                                        <span
+                                          className="size-full rounded-[3px]"
+                                          style={{
+                                            backgroundColor:
+                                              partial && label === lastYear
+                                                ? partialGreen
+                                                : color,
+                                          }}
+                                        />
+                                      ) : (
+                                        <span className="h-0.5 w-full bg-current" />
+                                      )}
+                                    </span>
+                                    <div>
+                                      <div>
+                                        {key === 'local'
+                                          ? municipality.name
+                                          : name}
+                                      </div>
+                                      <div className="text-lg font-semibold">
+                                        <bdi>
+                                          {format.format(Number(value))}{' '}
+                                          {count ? 'מתקנים' : 'MW'}
+                                        </bdi>
+                                      </div>
+                                    </div>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </div>
+                        ) : null
                       }
                     />
                     <Bar
                       dataKey="local"
                       name={municipality.name}
                       fill={green}
-                      maxBarSize={mobile ? 10 : 36}
-                      radius={mobile ? [3, 3, 0, 0] : 0}
+                      maxBarSize={barWidth}
+                      radius={[5, 5, 0, 0]}
                       opacity={hovered === 'national' ? 0.3 : 1}
                     >
                       {rows.map(({ year }) => (
@@ -197,32 +239,23 @@ export default function MunicipalHistory({
                     <Line
                       dataKey="national"
                       name="ממוצע ארצי"
-                      stroke={grey}
+                      stroke={black}
                       strokeWidth={0}
-                      dot={
-                        mobile
-                          ? ({ cx, cy, index }) =>
-                              cx == null || cy == null ? (
-                                <g key={index} />
-                              ) : (
-                                <line
-                                  key={index}
-                                  x1={cx - 5}
-                                  x2={cx + 5}
-                                  y1={cy}
-                                  y2={cy}
-                                  stroke={grey}
-                                  strokeWidth={1.5}
-                                />
-                              )
-                          : {
-                              r: 5,
-                              fill: grey,
-                              stroke: 'white',
-                              strokeWidth: 1,
-                            }
+                      dot={({ cx, cy, index }) =>
+                        cx == null || cy == null ? (
+                          <g key={index} />
+                        ) : (
+                          <line
+                            key={index}
+                            x1={cx - barWidth / 2}
+                            x2={cx + barWidth / 2}
+                            y1={cy}
+                            y2={cy}
+                            stroke={black}
+                            strokeWidth={1.5}
+                          />
+                        )
                       }
-
                       opacity={hovered === 'local' ? 0.3 : 1}
                     />
                   </ComposedChart>
@@ -231,16 +264,29 @@ export default function MunicipalHistory({
             </div>
             <Legend
               stacked={mobile}
-              series={series}
+              series={
+                partial
+                  ? [
+                      ...series,
+                      {
+                        key: 'partial',
+                        color: partialGreen,
+                        marker: 'square',
+                        static: true,
+                        label: (
+                          <span>
+                            נתוני שנת {lastYear} חלקיים וכוללים חיבורים עד{' '}
+                            <bdi>{lastDate.split('-').reverse().join('.')}</bdi>
+                            .
+                          </span>
+                        ),
+                      },
+                    ]
+                  : series
+              }
               hovered={hovered}
               onHover={setHovered}
             />
-            {partial && (
-              <p className="mt-3 text-xs text-slate-600 md:text-sm">
-                נתוני שנת {lastYear} (בירוק בהיר) חלקיים וכוללים חיבורים עד{' '}
-                <bdi>{lastDate.split('-').reverse().join('.')}</bdi>.
-              </p>
-            )}
           </>
         )}
       </ChartCard>
