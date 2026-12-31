@@ -46,7 +46,7 @@ export default function EmissionsIntensityCard() {
 
   return (
     <DataChartCard
-      title="שיעור פליטות CO2 ממקורות פוסיליים"
+      title="שיעור פליטות CO2 ממקורות ייצור חשמל פוסיליים"
       apiHash="co2-total-vs-ratio"
       onExport={() => exportEmissions('intensity', range)}
       exportDisabled={!hasData}
@@ -72,8 +72,8 @@ export default function EmissionsIntensityCard() {
             החלופי השעתי טרם אומתה.
           </p>
           <p>
-            צטטו אותנו: מרכז השל לקיימות, NZO. אתר הדאטה של NZO. סך פליטות CO₂
-            מול עצימות פליטות CO₂.
+            צטטו אותנו: מרכז השל לקיימות, NZO. אתר הדאטה של NZO. שיעור פליטות
+            CO2 ממקורות ייצור חשמל פוסיליים.
           </p>
         </>
       }

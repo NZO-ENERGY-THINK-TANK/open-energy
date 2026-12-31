@@ -202,14 +202,14 @@ export default function IsraelForecastChart() {
       <header className="flex flex-col items-center justify-between gap-4 md:flex-row">
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-bold text-gray-700">
-            יעדים מול ייצור בפועל
+            יעדי אנרגיה מתחדשת אל מול ייצור בפועל
           </h3>
           <Popover>
             <PopoverTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="מקור והערות: יעדים מול ייצור בפועל"
+                aria-label="מקור והערות: יעדי אנרגיה מתחדשת אל מול ייצור בפועל"
               >
                 <Info size={21} className="text-[#59687D]/50" />
               </Button>
@@ -237,14 +237,14 @@ export default function IsraelForecastChart() {
               </p>
               <p>הנתונים מתעדכנים מעת לעת.</p>
               <p>
-                צטטו אותנו: מרכז השל לקיימות, NZO. אתר הדאטה של NZO. יעדים מול
-                ייצור בפועל.
+                צטטו אותנו: מרכז השל לקיימות, NZO. אתר הדאטה של NZO. יעדי אנרגיה
+                מתחדשת אל מול ייצור בפועל.
               </p>
             </PopoverContent>
           </Popover>
         </div>
         <ChartDataActions
-          title="יעדים מול ייצור בפועל"
+          title="יעדי אנרגיה מתחדשת אל מול ייצור בפועל"
           apiHash="renewables-delivery-4-renewable-forecast-israel"
           onExport={exportIsraelForecast}
         />

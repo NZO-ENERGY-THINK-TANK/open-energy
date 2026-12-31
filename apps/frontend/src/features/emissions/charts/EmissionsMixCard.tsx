@@ -32,7 +32,7 @@ export default function EmissionsMixCard() {
 
   return (
     <DataChartCard
-      title="תמהיל פליטות CO2"
+      title="תמהיל פליטות CO2 מייצור חשמל"
       apiHash="co2-emissions-mix"
       onExport={() => exportEmissions('mix', range)}
       exportDisabled={!hasData}
@@ -40,8 +40,8 @@ export default function EmissionsMixCard() {
         <>
           <p>
             הנתונים נלקחים מאתר חברת ניהול מערכת החשמל- נגה. שיעור פליטות CO2
-            ממקורות פוסיליים ופליטות CO2 שנחסכו עקב השימוש באנרגיה מתחדשת הם
-            נתונים שמחושבים על ידי נגה. הנתונים מתעדכנים מעת לעת.
+            ממקורות ייצור חשמל פוסיליים ופליטות CO2 שנחסכו עקב השימוש באנרגיה
+            מתחדשת הם נתונים שמחושבים על ידי נגה. הנתונים מתעדכנים מעת לעת.
           </p>
           <p>
             התמהיל מציג טונות CO₂ לתקופה וכולל גם שמן הסקה ומתנול כאשר ערכם אינו
@@ -58,7 +58,7 @@ export default function EmissionsMixCard() {
           </p>
           <p>
             צטטו אותנו: מרכז השל לקיימות, NZO. אתר הדאטה של NZO. תמהיל פליטות
-            CO2.
+            CO2 מייצור חשמל.
           </p>
         </>
       }

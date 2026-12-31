@@ -333,6 +333,7 @@ LEGACY_EXAMPLES: Dict[tuple[str, str], Dict[str, Any]] = {
         "sample_response_body": {
             "diagram_id": "israel_renewable_forecast",
             "title": "Renewables forecast trajectory in Israel",
+            "title_he": "יעדי אנרגיה מתחדשת אל מול ייצור בפועל",
             "value_unit": "percent",
             "series_labels": {
                 "renewable_share_percent": "Renewable share (%)",

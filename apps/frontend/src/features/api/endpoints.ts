@@ -216,7 +216,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'switching-requests',
-    title: 'סטטוס בקשות ניוד / בקשות ניוד - סיבות דחיה',
+    title: 'סטטוס בקשות ניוד למספקי חשמל פרטיים / סיבות לדחיית בקשות ניוד',
     description:
       'Consumer electricity supplier switching requests, chart breakdowns and monthly totals. Defaults to all customer types and all years.',
     method: 'GET',
@@ -243,7 +243,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'switching-requests-export',
-    title: 'ייצוא סטטוס בקשות ניוד',
+    title: 'ייצוא סטטוס בקשות ניוד למספקי חשמל פרטיים',
     description:
       'Export switching requests to Excel (XLSX), using the same customer and multi-year filters as the JSON endpoint.',
     method: 'GET',
@@ -275,7 +275,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'co2-emissions-ratio',
-    title: 'ממקורות פוסיליים CO2 שיעור פליטות',
+    title: 'עצימות פליטות CO₂ ממקורות ייצור חשמל פוסיליים',
     description:
       'Energy-weighted CO2 intensity: total fossil emissions divided by total demand (MWh), not a sum of sample ratios. Both dates must be supplied; otherwise defaults to the last 30 days.',
     method: 'GET',
@@ -314,7 +314,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'co2-emissions-mix',
-    title: 'תמהיל פליטות CO2',
+    title: 'תמהיל פליטות CO2 מייצור חשמל',
     description:
       'CO2 emissions mix, infographics and time series. Without both dates, day/month/year use 1/30/365 days respectively. The fossil infographic is an average rate (mTCO2/h), not the period total.',
     method: 'GET',
@@ -341,7 +341,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'co2-emissions-mix-export',
-    title: 'ייצוא תמהיל פליטות CO2',
+    title: 'ייצוא תמהיל פליטות CO2 מייצור חשמל',
     description:
       'Export CO2 emissions mix to Excel (XLSX). Without both dates, day/month/year use 1/30/365 days respectively.',
     method: 'GET',
@@ -391,7 +391,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'co2-total-vs-ratio',
-    title: 'סך פליטות CO₂ מול יחס פליטות CO₂',
+    title: 'שיעור פליטות CO2 ממקורות ייצור חשמל פוסיליים',
     description:
       'Total CO2 emissions vs ratio with infographics. Without both dates, month/custom use 30 days and year uses 365 days. This chart currently calculates emissions_ratio as (raw emissions sum / raw demand sum) / 12, unlike emissions-ratio; its available export route is /export-csv (CSV).',
     method: 'GET',
@@ -567,7 +567,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'response-capacity-by-size',
-    title: 'תשובות חיוביות לפי גודל',
+    title: 'תשובות מחלק חיוביות לפי גודל',
     description:
       'Response capacity by facility size and year. Defaults to Positive responses and includes cancelled orders; response_type=all includes all response types.',
     method: 'GET',
@@ -590,7 +590,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'response-capacity-by-size-export',
-    title: 'ייצוא תשובות חיוביות לפי גודל',
+    title: 'ייצוא תשובות מחלק חיוביות לפי גודל',
     description:
       'Export response capacity by size to Excel (XLSX). Defaults to Positive responses and includes cancelled orders.',
     method: 'GET',
@@ -674,13 +674,14 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'renewables-delivery-4-renewable-forecast-israel',
-    title: 'יעדים מול ייצור בפועל',
+    title: 'יעדי אנרגיה מתחדשת אל מול ייצור בפועל',
     description:
       'Annual actual renewable share, realistic forecast, Ministry of Energy and NZO targets. Values are percentages, not fractions. The legacy hash is retained; the canonical route has no delivery-4 prefix.',
     method: 'GET',
     path: '/api/v1/renewables/renewable-forecast-israel',
     responseExample: `{
   "title": "Renewables forecast trajectory in Israel",
+  "title_he": "יעדי אנרגיה מתחדשת אל מול ייצור בפועל",
   "value_unit": "percent",
   "data": [{ "year": 2020, "renewable_share_percent": 6.3, "realistic_forecast_percent": 6.3, "ministry_target_percent": 10, "nzo_target_percent": 27.5 }],
   "metadata": { "year_start": 2020, "year_end": 2050, "realistic_forecast_factor_percent": 90 }
@@ -688,7 +689,7 @@ export const endpoints: ApiEndpoint[] = [
   },
   {
     id: 'renewables-delivery-4-renewable-forecast-israel-export',
-    title: 'ייצוא יעדים מול ייצור בפועל',
+    title: 'ייצוא יעדי אנרגיה מתחדשת אל מול ייצור בפועל',
     description:
       'Export Israel renewable forecast and targets to Excel (XLSX), with percentage values.',
     method: 'GET',

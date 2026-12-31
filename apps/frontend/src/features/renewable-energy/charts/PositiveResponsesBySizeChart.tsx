@@ -189,7 +189,7 @@ export default function PositiveResponsesBySizeChart() {
   const filters = { year: years.length === 1 ? Number(years[0]) : undefined }
   return (
     <ChartCard
-      title="תשובות חיוביות לפי גודל"
+      title="תשובות מחלק חיוביות לפי גודל"
       apiHash="response-capacity-by-size"
       notes={<SourceNotes facilities />}
       onExport={() =>

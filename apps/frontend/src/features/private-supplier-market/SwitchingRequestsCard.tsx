@@ -25,7 +25,7 @@ export default function SwitchingRequestsCard({
 
   return (
     <MarketCard
-      title="סטטוס בקשות ניוד"
+      title="סטטוס בקשות ניוד למספקי חשמל פרטיים"
       apiHash="switching-requests"
       sourceNotes={
         <>
