@@ -239,7 +239,7 @@ class Delivery4ForecastsService:
         return {
             "diagram_id": "israel_renewable_forecast",
             "title": "Renewables forecast trajectory in Israel",
-            "title_he": "\u05ea\u05d7\u05d6\u05d9\u05ea \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d0\u05e0\u05e8\u05d2\u05d9\u05d5\u05ea \u05de\u05ea\u05d7\u05d3\u05e9\u05d5\u05ea \u05d1\u05d9\u05e9\u05e8\u05d0\u05dc",
+            "title_he": "יעדי אנרגיה מתחדשת אל מול ייצור בפועל",
             "value_unit": "percent",
             "series_labels": labels,
             "data": points,

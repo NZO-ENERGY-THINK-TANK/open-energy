@@ -33,8 +33,8 @@ async def get_emissions_mix(
 ) -> Dict:
     """
     Endpoint 4 - CO2 Emissions Mix (Pie Chart + Infographics)
-    
-    Title on site: תמהיל פליטות CO2 -> "CO2 Emissions Mix"
+
+    Title on site: תמהיל פליטות CO2 מייצור חשמל -> "CO2 Emissions Mix"
 
     Features:
     - Pie chart breakdown by fuel: coal, natural gas, diesel (excludes mazut, methanol)
@@ -67,9 +67,9 @@ async def get_emissions_mix(
         if not raw:
             raise ValueError("No CO2 samples returned for the selected period.")
 
-        
+
         # AGGREGATE TOTALS FOR PIE CHART
-        
+
         totals = CO2Processor.aggregate_totals(raw)
         components = totals["components"]
         total_coal = components["coal"]
@@ -79,9 +79,9 @@ async def get_emissions_mix(
         total_demand = totals["generation_mwh"]
         emissions_per_kwh = totals["emissions_per_kwh"]
 
-        
+
         # PIE CHART DATA
-        
+
         pie_chart = {
             "coal": {
                 "value": round(total_coal, 2),
@@ -100,15 +100,15 @@ async def get_emissions_mix(
             },
         }
 
-        
+
         # TIME SERIES DATA FOR DETAILED CHARTS
-        
+
         time_series = _build_time_series(raw, view, start_dt, end_dt)
 
-        
+
         infographics = {
             "total_emissions_excluding_renewables": {
-                # Fossil emission RATE (שיעור פליטות CO2 ממקורות פוסיליים):
+                # Fossil emission RATE (שיעור פליטות CO2 ממקורות ייצור חשמל פוסיליים):
                 # average mTCO2/h over the period, per client spec — not the
                 # period total. The total is still available at top-level
                 # `total_emissions` for any caller that needs it.
@@ -124,9 +124,9 @@ async def get_emissions_mix(
             },
         }
 
-        
+
         # RESPONSE
-        
+
         return {
             "view": view.value,
             "start_date": start_dt.date().isoformat(),
@@ -176,7 +176,7 @@ def _build_time_series(raw: List[Dict], view: ViewFilter, start_dt: datetime, en
     for sample in raw:
         date_str = sample.get("date", "")
         time_str = sample.get("time", "00:00:00")
-        
+
         try:
             # Parse the timestamp
             if time_str:
@@ -240,7 +240,7 @@ def _build_time_series(raw: List[Dict], view: ViewFilter, start_dt: datetime, en
         total = bucket["total"] / 12.0
         demand = bucket["demand"] / 12.0
         savings = bucket.get("savings", 0.0) / 12.0
-        
+
         # Emissions per kWh for this period
         kwh = demand * 1000
         emissions_per_kwh = (total / kwh) if kwh > 0 else 0

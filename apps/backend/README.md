@@ -1979,7 +1979,7 @@ Public docs show the clean renewables prefix. Legacy aliases remain hidden from 
 ```json
 {
     "title": "Renewables forecast trajectory in Israel",
-    "title_he": "תחזית שיעור אנרגיות מתחדשות בישראל",
+    "title_he": "יעדי אנרגיה מתחדשת אל מול ייצור בפועל",
     "value_unit": "percent",
     "series_labels": {
         "renewable_share_percent": "Renewable share (%)",
@@ -2377,4 +2377,3 @@ docker-compose up -d
 - Set actual `NOGA_API_TOKEN`, `CO2_TOKEN`, `PROXY_URL`, `INTERNAL_API_KEY`, `SMP_TOKEN`, `IMS_TOKEN`
 
 ---
-
